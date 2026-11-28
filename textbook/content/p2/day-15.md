@@ -181,7 +181,7 @@ public class FakeConnection : IDisposable
 - `FakeConnection : IDisposable`은 Day 13의 인터페이스 구현이에요. `Dispose()`가 정리하는 자리예요.
 
 :::success
-탐색기에 `StreamerStore.cs`가 보이고 코드에 빨간 물결 밑줄이 없어요. 터미널(`` Ctrl + ` ``)에서 `dotnet build`를 실행하면 `0 Warning(s)`, `0 Error(s)`가 나와요.
+탐색기에 `StreamerStore.cs`가 보이고 코드에 빨간 물결 밑줄이 없어요. 터미널(`` Ctrl + ` ``)에서 `dotnet build`를 실행하면 경고 없이 `Build succeeded`로 끝나요(아직 `Program.cs`는 Day 14 코드 그대로예요).
 :::
 
 ### 2단계 · await로 기다리기 (10분)
@@ -678,7 +678,7 @@ C:\dev\cs-practice\Program.cs(10,5): warning CS4014: Because this call is not aw
 
 ## 📝 오늘의 체크리스트
 
-- [ ] `StreamerStore.cs`가 있고 `dotnet build`가 `0 Warning(s)`예요.
+- [ ] `StreamerStore.cs`가 있고 `dotnet build`가 경고 없이 `Build succeeded`로 끝나요.
 - [ ] `불러오는 중...` 뒤 약 1초 뒤에 이름 3줄이 나왔어요.
 - [ ] `잡았어요: 99번 스트리머를 찾지 못했어요.`와 `정리했어요`가 나왔어요.
 - [ ] 일부러 잡지 않은 예외를 만들어 `Unhandled exception.`과 `StreamerStore.cs:line …`을 읽었고, 그 줄을 지웠어요.

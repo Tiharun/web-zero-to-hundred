@@ -203,7 +203,7 @@ public class Admin : User
 - `public override string ToString()`은 `User` 객체를 출력할 때 쓰는 글자를 정해요.
 
 :::success
-탐색기에 `Users.cs`가 보이고 코드에 빨간 물결 밑줄이 없어요. 터미널에서 `dotnet build`를 실행하면 `0 Warning(s)`, `0 Error(s)`가 나와요.
+탐색기에 `Users.cs`가 보이고 코드에 빨간 물결 밑줄이 없어요. 빌드는 3단계에서 `Program.cs`를 채운 뒤에 해요. 지금 `dotnet build`를 하면 `Program.cs`가 비어 있어서 `error CS5001`(시작할 코드가 없다는 뜻)이 나는데 정상이에요([Day 12](#/day/p2-d12) 3단계와 같아요).
 :::
 
 ### 3단계 · 다형성 확인하기 (10분)
@@ -780,7 +780,7 @@ C:\dev\cs-practice\Users.cs(33,19): warning CS0114: 'Fan.Describe()' hides inher
 - [ ] `Console.WriteLine(users[1])`이 `User(민지)`를 출력했어요.
 - [ ] `[알림]`과 `[공지]` 두 모양의 알림이 한 번씩 나왔어요.
 - [ ] `virtual`과 `override`가 짝이라는 것, 부모 클래스는 하나뿐이라는 것을 말할 수 있어요.
-- [ ] 과제 1~3의 출력이 정답과 같고, `dotnet build`가 `0 Warning(s)`예요.
+- [ ] 과제 1~3의 출력이 정답과 같고, `dotnet build`가 경고 없이 `Build succeeded`로 끝나요.
 
 ## 📚 더 알아보기
 

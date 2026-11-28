@@ -442,8 +442,10 @@ dotnet run
 "12쪽" → 숫자가 아니에요
 ```
 
+이제 터미널에서 `dotnet build`도 실행해 봐요. 끝 모양은 터미널에 따라 두 가지예요. VS Code 터미널에서는 보통 `Build succeeded in 1.2s`처럼 한 줄로 끝나요(시간은 달라요). Day 9에서 본 모양이면 `Build succeeded.` 아래에 `0 Warning(s)`, `0 Error(s)`가 나와요. 경고가 있으면 한 줄 모양은 `Build succeeded with 1 warning(s) in 1.3s`처럼 개수가 붙고, 그 위에 경고 줄이 보여요. 어느 모양이든 경고 개수가 없거나 0이면 성공이에요.
+
 :::success
-`"35" → 숫자 35`와 `"12쪽" → 숫자가 아니에요`가 보이고, 경고가 0개예요. `dotnet build`를 실행하면 `0 Warning(s)`, `0 Error(s)`가 나와요.
+`"35" → 숫자 35`와 `"12쪽" → 숫자가 아니에요`가 보이고, 경고가 0개예요. `dotnet build`가 `Build succeeded`로 끝나고 `warning(s)` 개수가 붙지 않아요(`0 Warning(s)` 모양이어도 성공이에요).
 :::
 
 ## ✍️ 과제
@@ -746,7 +748,7 @@ Program.cs(1,9): error CS7036: There is no argument given that corresponds to th
 - [ ] 일부러 만든 `CS8602` 경고를 읽고, 그 줄을 지운 뒤 경고가 사라진 것을 확인했어요.
 - [ ] `"35"`와 `"12쪽"`을 `TryParse`로 바꿔 숫자와 "숫자가 아니에요"를 모두 봤어요.
 - [ ] 과제 3 결과(`abc → False, 0`)가 나왔어요.
-- [ ] 과제를 풀고 정답과 비교했어요. 마지막 `dotnet build`가 `0 Warning(s)`예요.
+- [ ] 과제를 풀고 정답과 비교했어요. 마지막 `dotnet build`가 경고 없이 `Build succeeded`로 끝나요.
 
 ## 📚 더 알아보기
 

@@ -140,13 +140,16 @@ dotnet build
 예상 출력(시간은 달라도 돼요):
 
 ```text
-Build succeeded.
-    0 Warning(s)
-    0 Error(s)
+Restore complete (0.5s)
+  HubConsole net10.0 succeeded (0.4s) → bin\Debug\net10.0\HubConsole.dll
+
+Build succeeded in 1.2s
 ```
 
+Day 9에서 본 것처럼 `Build succeeded.` 아래에 `0 Warning(s)`, `0 Error(s)`가 나오는 모양이어도 같은 결과예요([Day 11](#/day/p2-d11) 6단계에서 두 모양을 설명했어요).
+
 :::success
-`0 Warning(s)`, `0 Error(s)`가 나와요. 아직 출력하는 코드가 없어서 `dotnet run`을 해도 아무것도 안 나오는 게 정상이에요.
+`Build succeeded`로 끝나고 `warning(s)` 개수가 붙지 않아요. 아직 출력하는 코드가 없어서 `dotnet run`을 해도 아무것도 안 나오는 게 정상이에요.
 :::
 
 ### 2단계 · 람다와 OrderBy, Select (12분)
@@ -606,7 +609,7 @@ C:\dev\cs-practice\Program.cs(58,14): error CS0136: A local or parameter named '
 - [ ] `FirstOrDefault`에서 찾는 것이 없을 때 `없어요`가 나왔어요.
 - [ ] `filter`↔`Where`, `map`↔`Select`, `sort`↔`OrderBy`를 말할 수 있어요.
 - [ ] 과제 1~3 출력이 정답과 같아요(과제 3은 `별빛여우`, `아기곰`).
-- [ ] `dotnet build`가 `0 Warning(s)`예요.
+- [ ] `dotnet build`가 경고 없이 `Build succeeded`로 끝나요.
 
 ## 📚 더 알아보기
 

@@ -7,7 +7,7 @@
 - 프로퍼티, 생성자, `public`/`private`, `static`, 객체 이니셜라이저를 써서 스트리머 3명과 방송 일정을 만들 수 있어요.
 - `record`가 `class`와 어떻게 다르게 "같다"를 판단하는지 `==`로 직접 확인하고, `with`로 일부만 바꾼 복사본을 만들 수 있어요.
 
-**예상 시간: 100분** (개념 이해 22분 · 따라하기 50분 · 과제 20분 · 정리 8분)
+**예상 시간: 100분** (개념 이해 21분 · 따라하기 51분 · 과제 20분 · 정리 8분)
 
 :::path 📂 시작 상태
 [Day 11](#/day/p2-d11)의 "오늘 끝 상태 전체 코드"가 있어야 해요. 없거나 다르면 그 코드로 먼저 맞춰 주세요. 오늘도 연습 폴더 `C:\dev\cs-practice`만 써요. 안의 `Program.cs`는 1단계에서 비우니, Day 11 코드가 들어 있어도 괜찮아요.
@@ -222,7 +222,7 @@ public static class TimeText
 - `time.ToString("yyyy-MM-dd HH:mm")`은 `2026-11-07 11:00`처럼 연-월-일 시:분(24시간제)으로 바꿔요.
 
 :::success
-`Streamer.cs`의 `Schedule`에 있던 빨간 물결 밑줄이 사라져요. 터미널에서 `dotnet build`를 실행하면 `Build succeeded.`와 `0 Warning(s)`, `0 Error(s)`가 나와요.
+`Streamer.cs`의 `Schedule`에 있던 빨간 물결 밑줄이 사라져요. 빌드는 4단계에서 `Program.cs`를 채운 뒤에 해요. 지금 `dotnet build`를 하면 `Program.cs`가 비어 있어서 `error CS5001: Program does not contain a static 'Main' method suitable for an entry point`가 나오는데, 시작할 코드가 없다는 뜻이라 정상이에요.
 :::
 
 ### 4단계 · Program.cs에서 객체 만들기 (12분)
@@ -682,7 +682,7 @@ C:\dev\cs-practice\Program.cs(52,1): error CS8852: Init-only property or indexer
 - [ ] `record 비교: True`와 `class 비교: False`가 나왔어요.
 - [ ] 프로퍼티, 생성자, `private`, `static`의 뜻을 한 줄씩 내 말로 말할 수 있어요.
 - [ ] 과제 1을 풀고 `Post.cs`를 지웠어요. 과제 2·3의 출력이 정답과 같아요.
-- [ ] 마지막 `dotnet build`가 `0 Warning(s)`, `0 Error(s)`예요.
+- [ ] 마지막 `dotnet build`가 경고 없이 `Build succeeded`로 끝나요.
 
 ## 📚 더 알아보기
 
