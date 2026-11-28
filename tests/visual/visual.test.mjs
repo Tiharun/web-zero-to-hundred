@@ -3,7 +3,7 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -244,4 +244,15 @@ test('compare: a pale token shift is caught (paper #EEF2FF → #FFF0F0, OKLab di
   const paper = solidPng(50, 50, [0xee, 0xf2, 0xff]);
   assert.equal(compare(paper, solidPng(50, 50, [0xff, 0xf0, 0xf0])).ok, false);
   assert.equal(compare(paper, paper).ok, true);
+});
+
+test('baseline folder holds exactly the scene images', { skip: UPDATE && '갱신 중에는 새 장면을 만드는 중이다' }, async () => {
+  const expected = SCENES.flatMap((scene) => (scene.widths ?? WIDTHS).flatMap((width) => THEMES.map((theme) => `${scene.id}-${width}-${theme}.png`)));
+  const actual = (await readdir(BASELINE)).filter((f) => f.endsWith('.png'));
+  assert.deepEqual({ orphans: actual.filter((f) => !expected.includes(f)), missing: expected.filter((f) => !actual.includes(f)) }, { orphans: [], missing: [] });
+});
+
+test('README lists every scene', async () => {
+  const readme = await readFile(path.join(HERE, 'README.md'), 'utf8');
+  assert.deepEqual(SCENES.map((s) => s.id).filter((id) => !readme.includes(`\`${id}\``)), []);
 });
