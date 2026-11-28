@@ -450,7 +450,7 @@ sqlite3 practice.db
 .read practice.sql
 ```
 
-예상 출력(앞에서 본 `SELECT` 결과 여섯 개가 차례로 나오고 마지막이 아래예요):
+예상 출력(파일에 적은 `SELECT` 다섯 개의 결과가 차례로 나오고 마지막이 아래예요):
 
 ```text
 Id|Name|Platform|Bio

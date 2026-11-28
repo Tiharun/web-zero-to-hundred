@@ -322,7 +322,7 @@ git add -A
 git commit -m "day16: API 설계 초안"
 ```
 
-예상 출력(해시는 달라요. 줄바꿈 안내 `warning: in the working copy of 'README.md', LF will be replaced by CRLF…`가 나와도 무시해도 되는 안내예요):
+예상 출력(해시와 줄 수는 달라요. 줄바꿈 안내 `warning: in the working copy of 'README.md', LF will be replaced by CRLF…`가 나와도 무시해도 되는 안내예요):
 
 ```text
 [main 3f2e1a0] day16: API 설계 초안
@@ -575,13 +575,9 @@ TypeScript로 화면을, C#으로 서버를, SQLite로 데이터를 만들어요
 
 ### PowerShell에서 `curl -i …`이 이상한 오류를 내요
 
-```text
-Invoke-WebRequest : A parameter cannot be found that matches parameter name 'i'.
-```
+**원인:** Windows PowerShell 5.1에서 `curl`은 진짜 curl이 아니라 `Invoke-WebRequest`의 별명(alias)이에요. 옵션 이름도 달라서 `-i`를 다른 옵션(`-InFile`, 보낼 파일 이름)으로 읽어요. 그래서 `Invoke-WebRequest :`로 시작하는 빨간 오류가 나거나, `Uri:`처럼 값을 입력하라는 줄이 나오고 멈출 수 있어요. 문구는 PowerShell 버전과 언어에 따라 달라요.
 
-**원인:** Windows PowerShell 5.1에서 `curl`은 `Invoke-WebRequest`의 별명(alias)이라서 옵션이 달라요. 문구는 PowerShell 버전과 언어에 따라 조금 다를 수 있어요.
-
-**해결:** `curl.exe -i 주소`처럼 `.exe`를 붙여요.
+**해결:** 입력을 기다리며 멈췄으면 `Ctrl + C`를 눌러 빠져나와요. 그다음 `curl.exe -i 주소`처럼 `.exe`를 붙여 다시 실행해요.
 
 ## 📝 오늘의 체크리스트
 

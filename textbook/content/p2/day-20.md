@@ -223,7 +223,7 @@ public class Streamer
 바뀐 것은 맨 위 `using` 한 줄과, 글자 프로퍼티 위의 `[MaxLength(숫자)]`예요. `string?`(null 가능)인 `AvatarUrl`만 DB 열이 비워도 되는 열(`NULL`)이 돼요.
 
 :::success
-저장 후 빨간 물결 밑줄이 없어요. 터미널에서 `dotnet build`를 실행하면 `0 Warning(s)`, `0 Error(s)`가 나와요.
+저장 후 빨간 물결 밑줄이 없어요. 터미널에서 `dotnet build`를 실행하면 경고 없이 `Build succeeded`로 끝나요.
 :::
 
 ### 5단계 · AppDbContext 만들기 (10분)
@@ -285,7 +285,7 @@ public class AppDbContext : DbContext
 
 **무엇을:** 맨 위 `using` 줄들과 `var builder = …` 줄을 아래처럼 바꿔요. 파일의 나머지(`var app = builder.Build();` 아래)는 그대로 둬요.
 
-기존 맨 위 4줄:
+기존 맨 위 5줄:
 
 ```text
 using Microsoft.AspNetCore.Http.HttpResults;
@@ -322,7 +322,7 @@ var app = builder.Build();
 오늘 엔드포인트는 아직 메모리 목록을 써요. DB는 Day 21에 연결해요.
 
 :::success
-`dotnet build`가 `0 Warning(s)`, `0 Error(s)`로 끝나요. `error CS0246: The type or namespace name 'AppDbContext' could not be found`가 나오면 `using StreamerHub.Api.Data;` 줄이 있는지 확인해요.
+`dotnet build`가 경고 없이 `Build succeeded`로 끝나요. `error CS0246: The type or namespace name 'AppDbContext' could not be found`가 나오면 `using StreamerHub.Api.Data;` 줄이 있는지 확인해요.
 :::
 
 ### 7단계 · 마이그레이션 만들고 읽기 (12분)
@@ -400,7 +400,7 @@ namespace StreamerHub.Api.Migrations
 }
 ```
 
-이 파일은 EF Core가 만든 것이라 직접 고치지 않아요(이 책의 기록에는 맨 위에 보이지 않는 글자(BOM)가 있어도 괜찮아요). 읽는 법은 이래요.
+이 파일은 EF Core가 만든 것이라 직접 고치지 않아요(파일 맨 앞에 눈에 보이지 않는 글자(BOM)가 들어 있을 수 있는데 괜찮아요). 읽는 법은 이래요.
 
 - `Up`은 "DB에 적용할 때" 하는 일이에요. `CreateTable`이 Day 19에서 직접 친 `CREATE TABLE`과 같은 일을 해요. 열마다 이름, 자료형(`INTEGER`/`TEXT`), `nullable`이 보여요.
 - `Down`은 되돌릴 때 하는 일이에요. 테이블을 지워요(`DropTable`).
@@ -620,7 +620,7 @@ git push
 
 - README `## 개발 환경` 목록 맨 아래에 `dotnet --version`과 `dotnet-ef --version` 결과를 적어요.
 - 확인: README 미리보기(`Ctrl + Shift + V`)에서 두 줄이 보여요.
-- 마지막에 `git add -A`, `git commit -m "day20: README에 DB와 버전 기록"`, `git push`로 올려요(과제 1·3으로 바뀐 README는 이렇게 올리거나, 올리지 않으면 다음 커밋에 포함돼요).
+- 마지막에 터미널 위치 `C:\dev\streamer-hub`에서 `git add -A`, `git commit -m "day20: README에 DB와 버전 기록"`, `git push`로 올려요. 과제 1·3이 README를 바꿨으니 꼭 올려요. 그래야 Day 21을 `git status`가 `working tree clean`인 상태에서 시작해요.
 
 ## ✅ 정답
 
@@ -1103,7 +1103,7 @@ Build failed. Use dotnet build to see the errors.
 - [ ] `dotnet ef database update`가 `Done.`으로 끝났어요.
 - [ ] `StreamerHub.Api` 폴더에 `streamerhub.db`가 있고 sqlite3 `.tables`에 `Streamers`가 보여요.
 - [ ] `git status`에 `streamerhub.db`가 없고, `git push`로 올렸어요.
-- [ ] 과제 1~3을 하고 README를 올렸어요(또는 다음 커밋에 포함돼요).
+- [ ] 과제 1~3을 하고 README를 커밋·푸시했어요. `git status`가 `working tree clean`이에요.
 - [ ] 터미널 위치와 VS Code 폴더가 `C:\dev\streamer-hub` 쪽이고 서버는 꺼져 있어요.
 
 ## 📚 더 알아보기

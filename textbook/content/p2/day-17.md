@@ -179,7 +179,7 @@ d-----        2026-11-06   오후 3:11                StreamerHub.Api
 ```
 
 :::success
-`server` 폴더에 `StreamerHub.slnx` 파일과 `StreamerHub.Api` 폴더가 있어요. 확장자가 `.sln`이 아니라 `.slnx`예요. `dotnet new`가 "command not found"로 실패하면 터미널을 닫고 새로 열어요(Day 9).
+`server` 폴더에 `StreamerHub.slnx` 파일과 `StreamerHub.Api` 폴더가 있어요. 확장자가 `.sln`이 아니라 `.slnx`예요. `dotnet`이 인식되지 않는다는 빨간 오류(`'dotnet' 용어가 … 인식되지 않습니다`)가 나면 터미널을 닫고 새로 열어요(Day 9).
 :::
 
 ### 2단계 · VS Code로 열고 만들어진 파일 읽기 (8분)

@@ -215,7 +215,9 @@ Results<Ok<Streamer>, NotFound> GetById(int id)
 - `app.MapGet("/api/streamers", GetAll);`처럼 람다 대신 **이름 있는 함수**를 연결해요. 함수는 `app.Run();` 아래에 있어요. 함수를 쓰는 곳 아래에 선언해도 돼요(Day 11).
 - `GetById`는 `FirstOrDefault`(Day 14)로 찾고, 없으면 `NotFound()`를 돌려줘요.
 
-이제 브라우저로 확인해요. 서버가 `dotnet watch`로 켜져 있으면 저장하는 순간 반영돼요. 반영이 안 되는 것 같으면 서버 터미널을 클릭하고 `Ctrl + R`을 눌러요.
+저장하면 서버 터미널에 `File updated: ./Program.cs`와 함께 `warning CS0219: The variable 'nextId' is assigned but its value is never used`가 보일 수 있어요. `nextId`는 4단계에서 쓰기 시작하니 지금은 괜찮은 경고예요.
+
+이제 서버를 다시 시작해요. 새 `MapGet` 줄은 서버가 켜질 때 한 번 실행되는 부분이라, 저장만 하면 `Hot reload succeeded.`가 나와도 새 주소는 404예요(아래 🧯의 "코드를 저장했는데 새 주소가 404예요"). 서버 터미널을 클릭하고 `Ctrl + R`을 눌러요. 다시 `Now listening on: http://localhost:5250`이 나오면 다시 켜진 거예요.
 
 **어디서:** Chrome 또는 Edge 주소 표시줄
 
