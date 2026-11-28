@@ -1,12 +1,12 @@
 // content/ → index.html. 검증하고, 렌더하고, 단일 HTML 파일 하나로 조립한다.
 //   node build.mjs [--check] [--only id1,id2] [--allow-missing] [--notfound] [--published] [--content <dir>] [--out <file>]
-import { access, mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
+import { access, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { parseArgs } from 'node:util';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build as esbuild } from 'esbuild';
 import { fillMeta, loadCurriculum } from './lib/curriculum.mjs';
-import { filterPublished, parseGlossary, parseTroubleshooting, renderGlossaryPage, renderTroubleshootingPage } from './lib/glossary.mjs';
+import { filterPublished, parseGlossary, parseTroubleshooting, readMarkdownDir, renderGlossaryPage, renderTroubleshootingPage } from './lib/glossary.mjs';
 import { assemble } from './lib/assemble.mjs';
 import { faviconDataUri, fillIcons, headTags, listRoutes } from './lib/site.mjs';
 import { readStyles, lintStyles } from './lib/styles.mjs';
@@ -66,19 +66,6 @@ async function loadPublished(contentDir, curriculum) {
 }
 const byLine = (a, b) => (a.line ?? Infinity) - (b.line ?? Infinity);
 const mb = (bytes) => `${(bytes / 1024 / 1024).toFixed(2)} MB`;
-
-/** 폴더의 .md 파일을 이름순으로 읽는다. '_'로 시작하는 파일은 건너뛴다. 폴더가 없으면 빈 목록 */
-async function readMarkdownDir(dir) {
-  let names;
-  try {
-    names = await readdir(dir);
-  } catch (e) {
-    if (e.code === 'ENOENT') return [];
-    throw e;
-  }
-  const files = names.filter((n) => n.endsWith('.md') && !n.startsWith('_')).sort();
-  return Promise.all(files.map(async (n) => ({ file: path.join(dir, n), src: await readFile(path.join(dir, n), 'utf8') })));
-}
 
 /** JS 번들. esbuild 오류는 빌드 오류 형식으로 바꾼다 */
 async function bundleJs(entry, { globalName } = {}) {

@@ -1,9 +1,23 @@
 // 용어 사전(content/glossary/*.md)과 문제 해결(content/troubleshooting/*.md) 조각을 합치고,
 // 두 생성 페이지의 HTML을 만든다. 항목 본문은 하나씩 renderMarkdown 을 거친다
 // (용어 링크·escape 규칙이 Day 와 똑같고, 오류를 원본 파일·줄 번호로 되짚을 수 있다).
+import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { iconSvg, pxSvg, worldEmblem } from '../src/app/views/icons.js';
 import { fenceMask, normalizeSource, renderMarkdown, slugify } from './markdown.mjs';
+
+/** 폴더의 .md 파일을 이름순으로 읽는다. '_'로 시작하는 파일은 건너뛴다. 폴더가 없으면 빈 목록 */
+export async function readMarkdownDir(dir) {
+  let names;
+  try {
+    names = await readdir(dir);
+  } catch (e) {
+    if (e.code === 'ENOENT') return [];
+    throw e;
+  }
+  const files = names.filter((n) => n.endsWith('.md') && !n.startsWith('_')).sort();
+  return Promise.all(files.map(async (n) => ({ file: path.join(dir, n), src: await readFile(path.join(dir, n), 'utf8') })));
+}
 
 const buildError = (code, file, line, message) => ({ code, file, line, message });
 

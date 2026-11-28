@@ -8,6 +8,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from '../../textbook/build.mjs';
 import { readStyles, lintStyles, RAW_COLOR } from '../../textbook/lib/styles.mjs';
+import { dayFixture } from '../helpers/day-fixture.mjs';
 
 const ROOT = fileURLToPath(new URL('../..', import.meta.url));
 const FIXTURE = path.join(ROOT, 'tests', 'fixtures', 'content');
@@ -677,4 +678,39 @@ test('a document has at most one 3D figure', async () => {
     assert.ok(ids.length <= 1, `${path.relative(ROOT, file)}: ${ids.join(', ')}`);
   }
   assert.deepEqual([...THREE_D].sort(), ['box-model-3d', 'dom-tree-cards', 'dom-tree-site']);
+});
+
+test('lint:days CLI reports findings and exit code', async () => {
+  const LINT = path.join(ROOT, 'textbook', 'lint-days.mjs');
+  const run = (args) => spawnSync(process.execPath, [LINT, ...args], { cwd: path.join(ROOT, 'textbook'), encoding: 'utf8' });
+  const lastLine = (r) => r.stdout.trim().split('\n').at(-1);
+  const fixtureCur = JSON.parse(await readFile(path.join(FIXTURE, 'curriculum.json'), 'utf8'));
+  const minutes = fixtureCur.projects[0].days[0].minutes;
+
+  await withContentCopy(async ({ content }) => {
+    const untouched = run(['--content', content, '--only', 'fb-d01']);
+    assert.equal(untouched.status, 1, untouched.stderr);
+    assert.match(lastLine(untouched), /^검사한 Day 1개, 오류 [1-9]\d*개, 확인 \d+개$/);
+
+    const symptoms = ['증상 A', '증상 B', '증상 C'];
+    const writeDay = (s) => writeFile(path.join(content, 'fa', 'day-01.md'), dayFixture({ minutes, prevId: null, nextId: 'fa-d02', symptoms: s }));
+    await mkdir(path.join(content, 'troubleshooting'), { recursive: true });
+    await writeFile(
+      path.join(content, 'troubleshooting', 'fa.md'),
+      `# 모음\n\n${symptoms.map((t) => `### ${t}\n\n- 관련: [Day 1](#/day/fa-d01)\n`).join('\n')}`,
+    );
+    await writeDay(symptoms);
+    const ok = run(['--content', content, '--only', 'fa-d01']);
+    assert.equal(ok.status, 0, ok.stdout + ok.stderr);
+    assert.equal(lastLine(ok), '검사한 Day 1개, 오류 0개, 확인 0개');
+
+    await writeDay(['증상 A', '증상 B']);
+    const bad = run(['--content', content, '--only', 'fa-d01']);
+    assert.equal(bad.status, 1);
+    assert.match(bad.stdout, /fa\/day-01\.md:\d+ error symptom-count /);
+
+    const none = run(['--content', content, '--only', 'fa-d09']);
+    assert.equal(none.status, 2);
+    assert.match(none.stderr, /fa-d09/);
+  });
 });

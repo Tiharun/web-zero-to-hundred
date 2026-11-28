@@ -14,7 +14,8 @@
     "test:visual": "node --test \"../tests/visual/**/*.test.mjs\"",
     "test:visual:update": "node ../tests/visual/run.mjs --update",
     "check:site": "node ../tests/helpers/site-check.mjs",
-    "winsteps": "node winsteps.mjs"
+    "winsteps": "node winsteps.mjs",
+    "lint:days": "node lint-days.mjs"
   },
   "devDependencies": {
     "esbuild": "0.28.2",
