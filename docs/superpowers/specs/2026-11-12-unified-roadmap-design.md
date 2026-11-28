@@ -14,6 +14,8 @@
 | 개편 설계서(2026-11-11) | 3~10장(뼈대, 가독성, 부품, 모션, 그림, 접근성, 성능)은 세부 기준으로 유지한다. **12장 구현 순서(자식 세션, 단계 A~E)는 이 설계서 11장이 대체한다** |
 | 계획서(2026-11-01) T16~T37 | 남은 작업 내용은 유지한다. **실행 방식과 순서는 이 설계서가 대체한다**(12장 대응표) |
 | `docs/CHECKPOINT.md` 3장 "Subagent 방식", 7·8장 | 이 설계서 10장이 대체한다. M0에서 문서를 고친다 |
+| `docs/basic-work-rules.md` | 모든 작업 단계의 기본 규칙. 이 설계서 10장이 따른다(사용자, 2026-11-28) |
+| `docs/cloud-offload.md` | 테스트 실행 위치(로컬·클라우드)와 보내기·회수 절차. 이 설계서 8.2절이 이 프로젝트에 적용한다(사용자, 2026-11-28) |
 | `rulings.md` R1~R62 | 유지한다. 실행 방식에 관한 판정(병렬, NO GIT, 동시 실행 수, 모델 배정)만 효력을 잃는다 |
 
 ## 2. 이번에 확정한 결정 (사용자, 2026-11-11~12)
@@ -28,6 +30,7 @@
 8. P2·P3·SP에도 **핵심 그림을 최대 6개씩** 넣는다. "모든 Day 전용 그림"은 계속 보류한다.
 9. Rust·PostgreSQL·Docker 같은 **도구 설치는 사용자 승인 뒤**에 한다.
 10. **게임 틀**(사용자, 2026-11-13): 게임 느낌을 더 살린다. 화면의 틀(머리·진행 표시·조작 부품·아래쪽)은 게임 UI처럼, 글 열은 반듯한 교재처럼 둔다. 기준은 `DESIGN.md` 개요의 The Game Frame Rule이고, 이후 마일스톤의 새 화면·부품도 이 규칙으로 만든다.
+11. **검증 비용·테스트 오프로드·시안 선택 페이지**(사용자, 2026-11-28): 검증은 증명할 수 있는 가장 싼 수단으로 하고(8.1), 테스트 실행 위치는 `docs/cloud-offload.md`로 정하며(8.2), 작업은 `docs/basic-work-rules.md`를 따르고, 선택지를 고르는 시안은 한 번에 복사할 수 있는 선택 페이지로 보여 준다(10장).
 
 ## 3. 현재 상태 [측정, 2026-11-12, `f898950`]
 
@@ -134,6 +137,58 @@ Skeleton 자리표시는 3D 그림 준비와 검색 첫 계산에만 쓴다(개�
 
 마일스톤 공통 완료 조건: `npm test`, `npm run check -- --allow-missing`, `npm run test:e2e`, `npm run test:visual` 통과와 그 출력. 확인하지 못한 것(Safari, 실기기, 화면 낭독기)은 "확인하지 못함"으로 적는다.
 
+### 8.1 검증 비용 (사용자, 2026-11-28)
+
+- 작업·테스트·시험·측정은 증명할 수 있는 가장 싼 수단으로 확인한다. 비용은 코드 읽기 < 타입 검사 < 단위 테스트 < e2e 순이다. 시각 비교와 전 페이지 점검은 브라우저를 띄우므로 e2e와 같은 비용으로 본다.
+- 이 저장소에는 타입 검사 단계가 없다[측정: 바닐라 JS, `tsconfig`·`jsconfig` 없음]. 코드 읽기 다음은 단위·빌드 테스트다.
+- 싼 수단으로 증명되는 것을 비싼 수단으로 다시 확인하지 않는다. 한 사실은 위 표의 한 층에서만 증명한다.
+  - 로직은 단위 테스트, 페이지 동작은 Playwright e2e, 시각 품질은 375·768·1280 × 라이트·다크 스크린샷 대조로 본다.
+  - 로직의 경계값(레벨 공식, 해금 조건, 백업 검증)은 단위 테스트에서 모두 센다. e2e는 그 결과가 화면과 저장에 이어지는지 대표 경우 하나만 본다.
+  - 시각 테스트로 동작을, e2e로 픽셀을 확인하지 않는다.
+- 새 테스트를 쓸 때도 같다. 단위 테스트로 쓸 수 있는 검사를 e2e로 쓰지 않는다.
+- 실행 순서: 바꾼 부분과 관련된 테스트 파일 하나 → 그 층 전체 → 마지막에 공통 완료 조건 4개를 1회. 그 뒤로 바뀐 것이 없으면 다시 돌리지 않는다.
+- 실행 시간과 기다리는 방식은 `docs/basic-work-rules.md` 4절을 따른다(예상 시간과 근거를 먼저 말하고, 2분 넘으면 백그라운드, 예상의 1.5배가 지나면 바로 진단).
+
+### 8.2 실행 위치: 로컬과 클라우드 (사용자, 2026-11-28)
+
+- 테스트를 어디서 돌릴지는 `docs/cloud-offload.md` 1절로 판정하고, 클라우드로 보낼 때는 같은 문서 2~6절 절차를 그대로 따른다. 이 프로젝트에 적용한 판정 표는 `CLAUDE.md` 규칙 10에 하나만 둔다.
+- 요약: 단위·빌드·파일 하나·시각 테스트·`check:site`는 로컬이다. 시각 테스트는 Windows 기준 이미지와 비교하므로 로컬 전용이다(위 시각 품질 절차 5). e2e 전체와 3회 이상 반복은 클라우드로 보낸다. 다만 **M14는 모든 테스트를 로컬에서 돌린다**(사용자, 2026-11-28). M14의 실측(아래 측정 방법)을 보고 사용자가 M15부터 e2e를 어디서 돌릴지 정한다.
+- 로컬 실행의 시간·메모리 측정: 기준선 명령(`npm test`, `check`, `test:e2e`, `test:visual`, `check:site`)을 돌릴 때마다 소요 시간과 실행 중 메모리 최대 증가량(시작 전 사용량 대비, 1초 간격 표본)을 보고에 적는다. `textbook/`에서 PowerShell로 돌린다. 이 측정은 다른 앱의 메모리 변화도 함께 잡으므로, 측정 중에는 다른 무거운 작업을 하지 않는다[측정: 이 PC에서 1.4GB를 잡는 Node 프로세스로 확인했더니 1.42GB 증가가 나왔다, 2026-11-28].
+  ```powershell
+  $cmd = 'run','test:e2e'; $o = Get-CimInstance Win32_OperatingSystem; $b = $o.TotalVisibleMemorySize - $o.FreePhysicalMemory; $t = Get-Date
+  $p = Start-Process -FilePath npm.cmd -ArgumentList $cmd -NoNewWindow -PassThru; $null = $p.Handle
+  $peak = $b; while (-not $p.HasExited) { $o = Get-CimInstance Win32_OperatingSystem; $u = $o.TotalVisibleMemorySize - $o.FreePhysicalMemory; if ($u -gt $peak) { $peak = $u }; Start-Sleep -Milliseconds 1000 }
+  "종료 코드 {0}, {1:N0}초, 메모리 최대 증가 {2:N2} GB" -f $p.ExitCode, ((Get-Date) - $t).TotalSeconds, (($peak - $b)/1MB)
+  ```
+  - e2e와 시각 테스트는 `NODE_PATH`가 필요하다. 같은 셸에서 먼저 `$env:NODE_PATH = (npm root -g)`를 실행한다.
+  - 다른 명령은 `$cmd`만 바꾼다(예: `'test'`, `'run','check','--','--allow-missing'`).
+- 클라우드 결과도 완료 증거다. 보고에는 보고서 첫 줄(`RESULT: …`), 스냅샷 커밋, 결과 브랜치 이름, `cloud-offload.md` 6절 3번 무결성 검사 결과를 넣는다.
+- 클라우드에서 실패하면 그 테스트만 로컬에서 좁혀 재현한 뒤 고친다(`cloud-offload.md` 1절).
+
+클라우드 지시문(`cloud-offload.md` 5절)의 빈칸에 넣을 값. 이 저장소는 러너가 `node:test`이고 Playwright가 전역 설치라서(`docs/CHECKPOINT.md` 5.2), 5절에 적힌 `@playwright/test` 전용 명령·옵션을 아래로 바꾼다.
+
+1. 의존성 설치(저장소 루트에서). CI(`.github/workflows/deploy.yml`)와 같은 순서다.
+   ```bash
+   pip install fonttools brotli
+   (cd textbook && npm ci)
+   npm install -g playwright@1.63.0
+   env -u PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD -u PLAYWRIGHT_BROWSERS_PATH npx -y playwright@1.63.0 install --with-deps chromium
+   ```
+   - `pip`이 `externally-managed-environment`로 거부하면 `python3 -m venv ~/wzh-venv`에 설치하고 `~/wzh-venv/bin`을 `PATH` 앞에 둔다. 빌드는 `PATH`에서 `python`, 없으면 `python3`을 찾는다[측정: `textbook/lib/fonts.mjs`].
+   - 셸 변수는 명령 사이에 남지 않는다. `NODE_PATH`는 아래 명령마다 앞에 붙인다.
+2. 기대 브라우저 버전(전역 Playwright가 쓰는 `playwright-core`에서 읽는다). 이 PC 출력은 `1.63.0 1243 153.0.8010.12`다[측정, 2026-11-28].
+   ```bash
+   NODE_PATH="$(npm root -g)" node -p "const p=require('path'),d=p.dirname(require.resolve('playwright-core/package.json',{paths:[p.dirname(require.resolve('playwright/package.json'))]})),b=require(d+'/browsers.json').browsers.find(x=>x.name==='chromium');require(d+'/package.json').version+' '+b.revision+' '+b.browserVersion"
+   ```
+3. 환경 맞추기: 없음. 글꼴은 빌드가 서브셋으로 만들어 `index.html` 안에 넣으므로 시스템 글꼴을 준비하지 않는다. 3D 그림은 `tests/helpers/browser.mjs`가 `--enable-unsafe-swiftshader`로 띄운다.
+4. 테스트 명령(`textbook/`에서). 동시 실행은 2로 둔다. 사람이 읽는 출력(spec)과 기계용 결과(JUnit XML)를 함께 남긴다[측정: 이 옵션 조합이 이 PC의 Node에서 두 출력을 모두 만든다, 2026-11-28].
+   ```bash
+   env -u PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD -u PLAYWRIGHT_BROWSERS_PATH NODE_PATH="$(npm root -g)" node --test --test-concurrency=2 --test-reporter=spec --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination=results.xml "../tests/e2e/**/*.test.mjs"
+   ```
+5. 반복: Playwright의 `--repeat-each` 대신 셸 반복으로 같은 명령(또는 파일 하나)을 N회 돌리고, 회차마다 `results-<회차>.xml`을 남긴다. flaky는 회차 사이에 통과와 실패가 섞인 테스트를 이 파일들에서 센다.
+6. 실패 재확인: Playwright의 `--last-failed` 대신, spec 출력의 실패 목록에 찍힌 파일만 같은 명령으로 1회 다시 돌린다.
+7. 기준 이미지는 클라우드에서 만들거나 비교하지 않는다(`tests/visual/`은 보내지 않는다).
+
 ## 9. 배포
 
 - GitHub Actions가 push마다 설치 → 단위·빌드 테스트 → e2e → 빌드 → Pages 배포를 한다. 테스트가 실패하면 배포하지 않는다.
@@ -145,12 +200,15 @@ Skeleton 자리표시는 3D 그림 준비와 검색 첫 계산에만 쓴다(개�
 
 ## 10. 작업 방식 (Native)
 
-- 마일스톤 하나 = 세션 하나 = 구현 계획 하나. `writing-plans`로 계획을 쓰고 `executing-plans`로 같은 세션이 실행한다. 서브에이전트와 자식 세션을 쓰지 않는다.
+- 마일스톤 하나 = 세션 하나 = 구현 계획 하나. `writing-plans`로 계획을 쓰고 `executing-plans`로 같은 세션이 실행한다. 서브에이전트와 자식 세션을 쓰지 않는다. 예외는 8.2절이 클라우드로 판정한 테스트 실행뿐이다. 그 세션은 테스트만 돌리고 보고서를 남기며, 구현·리뷰·수정은 이 세션이 한다.
+- **계획서 이름**(사용자, 2026-11-28): `writing-plans`로 쓰는 계획서는 `docs/superpowers/plans/<작성일 YYYY-MM-DD>-<마일스톤 id>.md`로 저장한다(예: `2026-11-13-M1.md`). 마일스톤 id는 11장 표의 표기 그대로 쓴다(`M14`, `E1`, `C1`, `Q1`). 스킬 기본값(`<날짜>-<기능 이름>.md`)보다 이 규칙이 먼저다. 이미 있는 계획서는 다른 문서가 경로로 가리키므로 이름을 바꾸지 않는다.
+- 모든 단계에서 `docs/basic-work-rules.md`를 따른다. 이 설계서·`CLAUDE.md`의 프로젝트 규칙과 다르면 프로젝트 규칙이 먼저다.
 - 세션 시작: `CLAUDE.md` → `docs/CHECKPOINT.md` → 이 설계서 11장에서 다음 마일스톤 → 그 마일스톤 계획 순서로 읽는다.
 - 세션 끝: 완료 기준을 증거(테스트 출력, 스크린샷, 공개 주소)와 함께 보고하고, `progress.md`에 `Mn: complete` 줄을 남기고, `CHECKPOINT.md`의 현재 위치를 고친다. 커밋·push는 사용자 요청에 따른다.
 - 본문: 작성 세션(W)은 개요·CONTENT-GUIDE에 맞춰 쓰고 코드를 실행 검증한다. 리뷰 세션(R)은 새 세션이 초보자 눈으로 처음부터 따라 하며 CONTENT-GUIDE 체크리스트로 점검하고, Critical·Important와 막힘에 영향을 주는 Minor를 고친다. 나머지 Minor는 보류 목록에 적는다.
 - 판정이 필요하면 `rulings.md`에 R63부터 이어 적는다.
 - 화면을 바꾸는 마일스톤은 `DESIGN.md`에 없는 값이 필요해지면 멈추고 수정안을 승인받는다.
+- **선택지를 고르는 시안**(사용자, 2026-11-28): 디자인·문안·부품·그림 방식처럼 사용자가 여러 안 중에서 골라야 하는 사안은 시안 선택 페이지로 보여 준다. 사용자가 쉽게 고르고, 고른 결과를 한 번에 복사해 AI 작업자에게 붙여 넣을 수 있어야 한다. 페이지 구성(사안 번호, 선택지 id·차이·추천 표시, 카드 눌러 고르기, 3폭 × 2테마 전환, "선택 복사" 버튼과 복사 텍스트 형식)은 `CLAUDE.md` 규칙 11에 하나만 둔다. 8장 시각 품질 절차 1번에서 고를 안이 둘 이상이면 이 페이지로 보여 준다.
 
 ## 11. 마일스톤 (56개)
 
