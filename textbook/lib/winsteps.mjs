@@ -6,13 +6,16 @@ export const COMMAND_LANGS = ['powershell', 'pwsh', 'ps1', 'ps'];
 export const GUI_KEYWORDS = [
   'Win +', 'Windows 키', '시작 메뉴', 'Windows 설정', '파일 탐색기', '설치 프로그램', '마법사',
   'SmartScreen', 'UAC', '사용자 계정 컨트롤', '관리자 권한', 'Edge', 'F12', '개발자 도구',
-  'Lighthouse', 'Network request blocking', '명령 팔레트', 'Ctrl+Shift+P', '마우스 오른쪽',
+  'Lighthouse', 'Network request blocking', '명령 팔레트', 'Ctrl+Shift+', '마우스 오른쪽',
 ];
 
 const langOf = (token) => (token.lang ?? '').trim().split(/\s+/)[0].toLowerCase();
 const isCommand = (token) => token.type === 'code' && COMMAND_LANGS.includes(langOf(token));
 const isTextFence = (token) => token.type === 'code' && token.codeBlockStyle !== 'indented' && langOf(token) === 'text';
-const hasKeyword = (text) => GUI_KEYWORDS.some((k) => text.includes(k));
+const foldPlus = (s) => s.replace(/\s*\+\s*/g, '+');
+const KEYS = GUI_KEYWORDS.map(foldPlus);
+const MENU_PATH = /→\s*\*\*[^*]+\*\*/;
+const hasKeyword = (text) => MENU_PATH.test(text) || KEYS.some((k) => foldPlus(text).includes(k));
 const newlines = (s) => s.split('\n').length - 1;
 
 function nextBlock(tokens, i) {

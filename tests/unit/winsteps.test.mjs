@@ -130,6 +130,16 @@ test('gui step for a list item that names a Windows screen', () => {
   assert.equal(steps[0].output, null);
 });
 
+test('gui keywords match shortcuts written with spaces around plus', () => {
+  const steps = extractWindowsSteps('`Ctrl + Shift + G`를 눌러 소스 제어를 열어요.\n\n`Win + R`을 눌러요.\n\n1 + 1은 2예요.\n');
+  assert.deepEqual(steps.map((s) => [s.kind, s.line]), [['gui', 1], ['gui', 3]]);
+});
+
+test('gui step for a bold menu path', () => {
+  const steps = extractWindowsSteps('GitHub 오른쪽 위 프로필 → **Settings** → **Emails**를 열어요.\n\n요청 → 응답 순서예요.\n');
+  assert.deepEqual(steps.map((s) => [s.kind, s.line]), [['gui', 1]]);
+});
+
 test('CRLF input gives the same steps and line numbers', () => {
   assert.deepEqual(extractWindowsSteps(COMMAND_MD.replace(/\n/g, '\r\n')), extractWindowsSteps(COMMAND_MD));
 });
