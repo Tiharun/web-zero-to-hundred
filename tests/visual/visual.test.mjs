@@ -49,7 +49,8 @@ const ALL_DONE = (() => {
  * 찍을 장면. 장면을 늘릴 때는 여기에 한 줄을 더한다.
  * widths: 이 폭에서만 찍는다(없으면 WIDTHS), open: 찍기 전에 누를 선택자(첫 번째 일치만), waitFor: 누른 뒤 나타나기를 기다릴 선택자,
  * fullPage: 화면 아래까지 전체를 찍는다(없으면 첫 화면만),
- * ready: 스크롤한 뒤 찍기 전에 나타나기를 기다릴 선택자(3D 그림의 상태), webgl: false 면 WebGL 을 못 쓰는 브라우저처럼 만든다
+ * ready: 스크롤한 뒤 찍기 전에 나타나기를 기다릴 선택자(3D 그림의 상태), webgl: false 면 WebGL 을 못 쓰는 브라우저처럼 만든다,
+ * media: 찍기 직전에 흉내 낼 미디어 종류('print' 면 인쇄 스타일)
  */
 export const SCENES = [
   { id: 'home', hash: '#/', progress: P1_FIRST_THREE, fullPage: true },
@@ -100,6 +101,8 @@ export const SCENES = [
   { id: 'fig-box-static', hash: '#/day/p1-d10', progress: P1_FIRST_TEN, widths: [375, 1280], webgl: false, scrollTo: 'figure.figure', ready: '.fig3d[data-state="static"]' },
   { id: 'fig-dom-site', hash: '#/day/p1-d06', progress: P1_FIRST_TEN, widths: [375, 1280], scrollTo: 'figure.figure', ready: '.fig3d[data-state="ready"]' },
   { id: 'fig-dom-cards', hash: '#/day/p1-d20', progress: P1_FIRST_NINETEEN, widths: [1280], scrollTo: 'figure.figure', ready: '.fig3d[data-state="ready"]' },
+  // 인쇄: 테마와 상관없이 라이트 색, 셸 없음
+  { id: 'print-day', hash: '#/day/p1-d01', progress: P1_FIRST_THREE, widths: [375, 1280], media: 'print' },
 ];
 const WIDTHS = [375, 768, 1280];
 const THEMES = ['light', 'dark'];
@@ -175,6 +178,7 @@ async function shoot(scene, width, theme) {
       await page.locator(scene.ready).first().waitFor({ timeout: 30_000 });
       await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
     }
+    if (scene.media) await page.emulateMedia({ media: scene.media });
     // 설정 화면의 빌드 날짜는 빌드할 때마다 바뀌므로 가린다
     const mask = [page.locator('main p', { hasText: /빌드 \d{4}/ })];
     return await page.screenshot({ fullPage: scene.fullPage ?? false, mask, animations: 'disabled', caret: 'hide' });

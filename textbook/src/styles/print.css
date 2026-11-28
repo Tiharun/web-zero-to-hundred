@@ -16,6 +16,33 @@
   .read-bar {
     display: none !important;
   }
+  /* 화면에서만 쓰는 조작 부품. 열린 상태(퀘스트 로그 열의 display: block 등)보다 앞서야 해서 !important */
+  .skip-link,
+  #storage-banner,
+  .quest-log,
+  .quest-mini,
+  .toc,
+  .answer-gate,
+  figure.code button.copy,
+  button[data-expand-all],
+  .completion,
+  .day-nav {
+    display: none !important;
+  }
+  /* 두 열 묶음은 오른쪽 열이 없을 때와 같은 한 칸 */
+  .lesson.has-aside {
+    display: block;
+    max-width: var(--lesson-max);
+  }
+  .page-article.has-aside {
+    display: block;
+    max-width: calc(var(--measure) + 2rem);
+  }
+  /* 닫힌 정답·증상도 펼쳐 찍는다. open 과 정답 게이트는 그대로 (::details-content, Baseline 2025) */
+  details.answer::details-content,
+  details.ts-entry::details-content {
+    content-visibility: visible;
+  }
   /* 다른 월드 캐러셀: 화면 밖 카드도 종이에 나오게 줄을 바꿔 모두 편다 */
   .worlds {
     overflow: visible;
