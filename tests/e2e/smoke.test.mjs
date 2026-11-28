@@ -15,6 +15,7 @@ import { build } from '../../textbook/build.mjs';
 import { loadCurriculum } from '../../textbook/lib/curriculum.mjs';
 import { listRoutes } from '../../textbook/lib/site.mjs';
 import { launch } from '../helpers/browser.mjs';
+import { writtenDayIds } from '../helpers/days.mjs';
 import { checkSite } from '../helpers/site-check.mjs';
 
 const ROOT = fileURLToPath(new URL('../..', import.meta.url));
@@ -92,4 +93,7 @@ test('smoke: every route in the sitemap renders cleanly at 360px', TIMEOUT, asyn
   assert.deepEqual(problems, [], `\n${problems.join('\n')}`);
   assert.equal(visited, listRoutes(curriculum).length + 2);
   assert.equal(stats.p1WithFile, 30, 'P1 Day 30개는 모두 내용이 있어야 해요');
+  const written = await writtenDayIds(CONTENT, curriculum);
+  assert.equal(stats.withFile, written.length, '본문 파일이 있는 Day 는 모두 내용으로 열려야 해요');
+  assert.ok(written.length >= 50, `쓴 Day ${written.length}개`);
 });
