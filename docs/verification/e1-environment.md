@@ -87,7 +87,10 @@
 ## 5. 확인하지 못한 것
 
 - Windows 11 실기(P1 Day 1~30의 화면·명령·오류 문구): 로컬 대기 #1, 점검표 `docs/verification/p1-windows-checklist.md`.
-- 이 PC의 Windows 에디션과 Docker Desktop 실행 여부(로드맵 13장 "E1에서 이 PC의 에디션으로 확인"): 로컬 대기 #4.
+- 이 PC의 Windows 에디션과 Docker Desktop 실행 여부(로드맵 13장 "E1에서 이 PC의 에디션으로 확인"): 로컬 대기 #4에서 확인함(2026-11-29, 로컬 세션).
+  - [측정] `(Get-CimInstance Win32_OperatingSystem)` → Caption `Microsoft Windows 11 Pro`, Version `10.0.26300`, BuildNumber `26300`. 레지스트리 `DisplayVersion` `26H2`, UBR `10075`, EditionID `Professional`.
+  - [측정] Docker Desktop 4.93.0(사용자 설치, `%LOCALAPPDATA%\Programs\DockerDesktop`), WSL 3.0.5.0. Docker Desktop을 켜기 전 `docker version`은 클라이언트 29.8.1만 나오고 `failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine`로 끝났다. Docker Desktop을 실행한 뒤 `docker info` → 서버 29.8.1, `linux`, `Docker Desktop (containerized)`로 응답했다. 이미지 pull·컨테이너 실행은 하지 않았다.
+  - 대조: `external-facts.md` 9장 요구(Pro 23H2/빌드 22631 이상, WSL 2.1.5 이상)를 이 PC는 만족한다(26300 ≥ 22631, WSL 3.0.5.0 ≥ 2.1.5). 이 PC는 Pro라서 **Windows 11 Home에서 되는지는 여전히 확인되지 않음**이다. 교재의 Docker 없는 경로 병행(같은 문서 9장 결론)은 그대로 둔다.
 - `--env-setup`이 Setup script의 약 5분 제한 안에 끝나는지, Setup script 캐시가 실제로 재사용되는지(`cloud-setup.md` 5.2).
 - 학습자 SDK 대역(10.0.4xx)에서의 완성본 테스트. 클라우드는 10.0.115(1xx)만 돌렸다.
 - Docker 스모크(P3·SP `docker compose`). 이 클라우드에는 Docker 데몬이 없다.
