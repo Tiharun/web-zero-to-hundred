@@ -49,3 +49,47 @@
 - 그 뒤 추출기에 재현 테스트 2개를 더했다(Task 4에서 찾은 키워드 결함). 단위 총수는 367이다. 추출기는 빌드·앱이 import하지 않으므로(grep) 그 파일만 다시 돌렸다: `node --test tests/unit/winsteps.test.mjs` 14/14.
 - 바이트 불변: 루트 `index.html` sha256 `940c734a…faedac`가 점검 전후 같다. `git status --short`에 빌드 결과가 없다(`_site/`는 git 제외).
 - 예상과 실제: e2e는 3~5분을 예상했고 2분 22초였다(단위 테스트가 이 PC보다 1.6배 느려 늦을 것으로 봤으나 e2e는 오히려 빨랐다. 브라우저 일이 많은 묶음은 CPU 4코어가 충분했다고 본다[추측]). `check:site`는 1분 예상, 17초.
+
+## 3. 완성본 기준선
+
+한 번에 하나씩 순서대로 돌렸다(시간이 다음 예상의 근거라서). 브라우저 흐름 테스트는 Chromium 153.0.8010.12. `TEST_DATABASE_URL`은 P3 명령에만 `postgres://…/viewer_arena_test`로 넣고 SP는 비워 두었다(`cloud-setup.md` 3절). 노드 테스트 개수는 JUnit XML에서 셌다.
+
+| 완성본 | 층 | 명령 | 기대 | 결과(통과/전체, 건너뜀) | 시간 |
+|---|---|---|---|---|---|
+| P1 | 흐름 | `node --test tests/reference/p1.test.mjs` | 20/20 | 20/20, 건너뜀 0 | 24.5초 |
+| P2 | 자체 | `reference/p2-streamer-hub/server`에서 `dotnet test` | Failed 0 | `Passed!  - Failed: 0, Passed: 23, Skipped: 0, Total: 23` | 42.4초(NuGet 복원 포함) |
+| P2 | 흐름 | `node --test tests/reference/p2.e2e.test.mjs`(안에서 `npm run build`·`dotnet publish`) | 6/6 | 6/6, 건너뜀 0 | 12.5초 |
+| P3 | 자체 | `reference/p3-viewer-arena`에서 `TEST_DATABASE_URL=… cargo test --workspace` | `ok`만, `leaderboard_db` 2개 실행 | `test result: ok` 10줄, 합계 50 passed(11+2+24+4+9, 테스트 없는 대상 4개), ignored 0, `leaderboard_db` 2개 통과 | 39.3초 |
+| P3 | 빌드 | `cargo build -p server --release` → `client`에서 `npm ci`·`npm run wasm`·`npm run build`(`tsc && vite build`) | 성공 | 모두 종료 코드 0(패키지 20개, wasm `release` 빌드, 18 modules) | 56.7초 + 0.9초 + 8.3초 + 0.4초 |
+| P3 | 흐름 | `node --test tests/reference/p3.e2e.test.mjs` | 4/4 | 4/4, 건너뜀 0 | 5.3초 |
+| P3 | 정적 검사 | `cargo fmt --all --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo clippy -p game-core -p game-wasm --target wasm32-unknown-unknown -- -D warnings` | 경고 0 | 셋 다 종료 코드 0, 경고 0 | 0초 + 26초 + 9초 |
+| SP | 자체 | `reference/sp-image-donation/server`에서 `dotnet test` | 54/54 | `Passed!  - Failed: 0, Passed: 54, Skipped: 0, Total: 54` | 26.4초 |
+| SP | 자체(화면) | `client`에서 `npm ci`·`npm test`·`npm run build`(`tsc -b && vite build`) | Vitest 8개, 빌드 성공 | `Test Files 2 passed`, `Tests 8 passed`, 빌드 성공 | 3.1초 + 1.4초 + 0.8초 |
+| SP | 흐름 | `node --test tests/reference/sp.e2e.test.mjs` | 1/1 | 1/1, 건너뜀 0 | 7.7초 |
+
+- 합계: 자체 테스트 135개(P2 23 + P3 50 + SP 54 + SP 화면 8), 흐름 테스트 31개(P1 20 + P2 6 + P3 4 + SP 1), 실패 0, 건너뜀 0.
+- P2 `dotnet test` 23개: 테스트 코드의 `[Fact]`·`[Theory]` 표시는 21개이고 `[Theory]`의 데이터 줄이 사례를 더한다. README 테스트 표는 이름 단위라 개수를 따로 적지 않았다.
+- 정리: `git status --short`가 비었다. 빌드 결과(`target/`, `client/dist/`, `client/src/wasm/`, `server/ImageDonation.Api/wwwroot/`, `bin/`, `obj/`, `node_modules/`)는 각 완성본의 `.gitignore`가 막는다(`git check-ignore`로 확인). 띄운 서버는 테스트가 스스로 껐다(대기 포트가 시작 전과 같음: 2024·5432와 기반 서비스 둘).
+- SP `npm run lint`(oxlint)는 돌리지 않았다: 잠금 파일이 oxlint 1.90.0을 고정하고 코드가 바뀌지 않았으므로 결과가 README 검증 표("경고 0")와 같다. P3 clippy는 기존 기록(`docs/checkpoint/workspace/task-20-report.md`)에 rustc 버전이 없어 같은 버전이라는 근거가 없으므로 돌렸다.
+- 예상과 실제: 계획은 합계 약 25분(추측)이었고 실제는 약 4분(229.7초) + 정적 검사 35초였다. P3 `cargo`가 가장 길 것으로 봤는데 `cargo test` 39초·release 57초로 끝났다. `target/`에 이전 빌드 캐시가 있었는지는 확인하지 않았다(5장).
+
+## 4. 결정과 출처
+
+| 결정 | 근거 |
+|---|---|
+| 버전 고정 파일(`global.json`, `rust-toolchain.toml`)을 완성본에 더하지 않고, 고정은 1장 표의 판정 규칙으로 한다 | [검색] `global.json`이 없으면 .NET CLI는 설치된 가장 높은 SDK를 쓰고, 파일에 버전을 적으면 `rollForward` 기본값은 `latestPatch`(같은 주·부·기능 대역 안에서만 올림)다 — [Microsoft Learn: global.json overview](https://learn.microsoft.com/en-us/dotnet/core/tools/global-json), [Select the .NET version to use](https://learn.microsoft.com/en-us/dotnet/core/versions/selection). 클라우드 SDK는 10.0.115(1xx 대역), 학습자 SDK는 10.0.403(4xx, `external-facts.md` 0.3)이라 10.0.115를 박으면 학습자 PC에서 실패한다. [검색] `rust-toolchain.toml`의 `[toolchain] channel`이 있으면 rustup이 그 툴체인을 쓰고 없으면 설치한다 — [rustup book: Overrides](https://rust-lang.github.io/rustup/overrides.html). Day 본문은 두 파일을 만들지 않으므로 완성본이 학습자 결과와 같으려면 파일을 두지 않는다 |
+| 판정 규칙 세 가지: 정확히(Playwright 1.63.0, wasm-bindgen 0.2.130, Chromium 153.0.8010.12) / 같은 주 버전(.NET 10, PostgreSQL 16, Node 22) / 이상(Git, `engines` ≥ 22) | [측정] 정확히가 필요한 셋은 다른 버전이면 결과가 달라진다: 전역 Playwright가 정한 브라우저 리비전(`browsers.json` 1243), P3 `Cargo.lock`의 wasm-bindgen 0.2.130(CLI와 라이브러리 버전이 같아야 함) |
+| 테스트 증거: `node --test`는 spec + 내장 JUnit 리포터를 함께 켜고, 개수는 XML의 `testcase`·`failure`·`skipped`에서 센다. `dotnet test`·`cargo test`·Vitest는 도구 요약 줄을 옮긴다 | [측정] Node 22.23.5에서 `--test-reporter=spec --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination=<파일>`이 두 출력을 함께 만든다(e2e·완성본 흐름에서 확인). `npm test -- <옵션>`처럼 npm 스크립트 뒤에 붙이면 적용되지 않았다(TAP 출력, XML 없음) — 그래서 `npm test`는 TAP 요약 줄로 셌다. [검색] 리포터마다 목적지를 짝지어 주는 규칙: [nearform: writing a Node.js test reporter](https://nearform.com/blog/writing-a-node-js-test-reporter), Node.js 공식 문서 "Test runner — Reporters" |
+| 점검표 형식: SBTM의 차터·시간 상자·세션 기록(테스트 노트·버그·이슈)·디브리핑을 대조 작업에 맞춰 쓴다 | [검색] 세션은 끊지 않고 하는 정해진 길이의 차터 단위 일이고, 세션 기록에 CHARTER·TASK BREAKDOWN·TEST NOTES·BUGS·ISSUES가 있으며, 버그는 제품 품질 문제·이슈는 테스트 과정·프로젝트 문제로 나눈다 — [Jonathan Bach, Session-Based Test Management (STQE, 2000)](https://www.satisfice.us/articles/sbtm.pdf). 원문 PDF는 이 세션의 네트워크에서 열지 못해 검색 결과의 발췌로 확인했다 |
+| 화면 후보 규칙을 넓힘(띄어 쓴 단축키, `→ **버튼**` 메뉴 경로) | [측정] P1 본문은 단축키를 `Ctrl + Shift + G`처럼 띄어 써서 `Ctrl+Shift+P` 키워드가 0번 맞았다. 메뉴 경로 블록 17개(VS Code 소스 제어 **커밋** → **변경 내용 동기화**, Windows 설정 → **개인 설정** → **색** 등)가 키워드로는 일부만 잡혔다. 재현 테스트 2개를 먼저 쓰고 고쳤다(`tests/unit/winsteps.test.mjs`) |
+| Chromium 맞추기: 허용 목록 오타 수정 | [측정] 1.1절 |
+
+## 5. 확인하지 못한 것
+
+- Windows 11 실기(P1 Day 1~30의 화면·명령·오류 문구): 로컬 대기 #1, 점검표 `docs/verification/p1-windows-checklist.md`.
+- 이 PC의 Windows 에디션과 Docker Desktop 실행 여부(로드맵 13장 "E1에서 이 PC의 에디션으로 확인"): 로컬 대기 #4.
+- `--env-setup`이 Setup script의 약 5분 제한 안에 끝나는지, Setup script 캐시가 실제로 재사용되는지(`cloud-setup.md` 5.2).
+- 학습자 SDK 대역(10.0.4xx)에서의 완성본 테스트. 클라우드는 10.0.115(1xx)만 돌렸다.
+- Docker 스모크(P3·SP `docker compose`). 이 클라우드에는 Docker 데몬이 없다.
+- P3 `cargo` 빌드 시간은 `target/` 캐시가 이미 있었는지 확인하지 않고 쟀다(`cargo test` 39초, release 57초). 빈 캐시에서의 시간은 모른다.
+- SP `npm run lint`는 돌리지 않았다(3장: 잠금 파일이 oxlint 1.90.0을 고정, README 기록 인용).
