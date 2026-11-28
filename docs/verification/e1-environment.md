@@ -32,3 +32,20 @@
 - 조치: 환경 도구(`update_environment`, 사용자 승인 창)로 `cdn.playwrigh.dev`를 지우고 `cdn.playwright.dev`를 더했다. 다른 설정은 그대로다.
 - 결과 [측정]: `bash scripts/cloud-setup.sh` 20초, 성공 9개, `Chromium 153.0.8010.12 (Playwright 1.63.0 기대 버전)`. `/opt/wzh-playwright`에 `chromium-1243`·`chromium_headless_shell-1243`·`ffmpeg-1011`.
 - 주의 [측정]: 세션 중에 스크립트를 직접 실행하면 `CLAUDE_ENV_FILE`이 비어 있어 환경 변수가 이후 명령에 들어가지 않는다(`echo $PLAYWRIGHT_BROWSERS_PATH` → `/opt/pw-browsers`). 이 세션의 브라우저 명령은 앞에 `PLAYWRIGHT_BROWSERS_PATH=/opt/wzh-playwright`를 붙였다. 다음 세션부터는 시작 훅이 이 값을 넣는다.
+
+## 2. 교재 기준선
+
+화면을 바꾸지 않은 상태(E1은 `textbook/src/`를 고치지 않는다)에서 한 번씩 돌렸다. 시간은 bash `time`의 `real`이다. 클라우드는 4코어·메모리 15 GB이고 메모리는 재지 않았다(CLAUDE.md 규칙 10).
+
+| 명령 | 이 PC(M14) | 클라우드 결과 | 클라우드 시간 | Chromium |
+|---|---|---|---|---|
+| `npm test` | 353/353, 30초 | 365/365(353 + 추출기 12. 개수는 TAP 요약 `# tests 365`, `# fail 0`) | 47초 | — |
+| `npm run check -- --allow-missing` | "검사 통과: Day 155개, 페이지 4개", 5초 | "검사 통과: Day 155개, 페이지 4개, 결과 크기 8.01 MB" | 7초 | — |
+| `npm run test:e2e`(같은 파일 묶음을 `node --test` + spec·JUnit 리포터로) | 277/277, 152초 | 277/277(JUnit XML: testcase 277, failure 0, skipped 0) | 142초 | 153.0.8010.12 |
+| `npm run build:site` | — | `_site/index.html`·`_site/404.html`(7.04 MB) | 8초 | — |
+| `npm run check:site -- http://127.0.0.1:8123/`(로컬 `_site`, `python3 -m http.server`) | 5폭 각 168/0, 28초 | 320·375·768·1280·1920 각 "방문 168개, 문제 0개", 합계 840개 문제 0개 | 17초 | 153.0.8010.12 |
+| `npm run test:visual` | 228/228, 217초 | 하지 않음(로컬 전용 L1. 화면이 바뀌지 않아 이번 마일스톤은 로컬 대기도 만들지 않음) | — | — |
+
+- 그 뒤 추출기에 재현 테스트 2개를 더했다(Task 4에서 찾은 키워드 결함). 단위 총수는 367이다. 추출기는 빌드·앱이 import하지 않으므로(grep) 그 파일만 다시 돌렸다: `node --test tests/unit/winsteps.test.mjs` 14/14.
+- 바이트 불변: 루트 `index.html` sha256 `940c734a…faedac`가 점검 전후 같다. `git status --short`에 빌드 결과가 없다(`_site/`는 git 제외).
+- 예상과 실제: e2e는 3~5분을 예상했고 2분 22초였다(단위 테스트가 이 PC보다 1.6배 느려 늦을 것으로 봤으나 e2e는 오히려 빨랐다. 브라우저 일이 많은 묶음은 CPU 4코어가 충분했다고 본다[추측]). `check:site`는 1분 예상, 17초.
