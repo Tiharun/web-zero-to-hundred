@@ -1,20 +1,12 @@
 // src/styles/*.css 를 정해진 순서로 읽어 이어 붙이고, 토큰 규칙을 검사한다.
-// 색 값과 글꼴 이름은 tokens.css(DESIGN.md 토큰)와 legacy.css(옛 이름 → 새 토큰)에만 둘 수 있다.
+// 색 값과 글꼴 이름은 tokens.css(DESIGN.md 토큰)에만 둘 수 있다.
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 
-export const STYLE_ORDER = ['tokens', 'legacy', 'base', 'shell', 'components', 'home', 'day', 'pages', 'figures', 'print'];
+export const STYLE_ORDER = ['tokens', 'base', 'shell', 'components', 'home', 'day', 'pages', 'figures', 'print'];
 
-/** 검사하지 않는 파일: 토큰의 원천 두 곳 */
-const SOURCE_FILES = new Set(['tokens', 'legacy']);
-
-/** legacy.css 가 정의할 수 있는 옛 변수 이름. 화면을 개편하는 마일스톤마다 줄여 간다 */
-export const LEGACY_VARS = new Set([
-  'bg', 'text', 'link', 'muted',
-  'accent', 'on-accent', 'shadow', 'font-mono', 'radius', 'radius-sm', 'measure',
-  'warn-bg', 'warn-line',
-  ...['callout'].flatMap((k) => [`${k}-bg`, `${k}-line`, `${k}-ink`]), // day.css 의 지역 변수(알림 상자마다 바꿔 끼운다)
-]);
+/** 검사하지 않는 파일: 토큰의 원천 */
+const SOURCE_FILES = new Set(['tokens']);
 
 export const RAW_COLOR = /#[0-9a-f]{3,8}\b|\b(?:rgba?|hsla?|oklch|color-mix)\(/i;
 // 선언 하나: 이름: 값; 또는 이름: 값} (선택자의 a:hover { 는 { 앞이라 걸리지 않는다)
@@ -57,12 +49,6 @@ export function lintStyles(files) {
     for (const m of clean.matchAll(DECLARATION)) {
       const [, prop, value] = m;
       const valueAt = m.index + m[0].length - value.length;
-      if (name === 'legacy') {
-        if (prop.startsWith('--') && !LEGACY_VARS.has(prop.slice(2))) {
-          issues.push({ code: 'E_CSS_LEGACY_VAR', message: `legacy.css 에는 옛 변수 이름만 둘 수 있어요: ${prop}`, file, line: lineAt(clean, m.index) });
-        }
-        continue;
-      }
       if (SOURCE_FILES.has(name)) continue;
       const color = RAW_COLOR.exec(value);
       if (color) {

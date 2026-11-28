@@ -427,7 +427,7 @@ test('a missing styles/tokens.css is an error (E_NO_CSS), not a silent unstyled 
   }
 });
 
-test('a raw colour outside tokens and legacy stops the build with file and line', async () => {
+test('a raw colour outside tokens stops the build with file and line', async () => {
   const r = await buildWithSrc({
     'styles/tokens.css': ':root{--x:#f00}',
     'styles/shell.css': 'a{color:var(--x)}\nb{color:#00ff00}',

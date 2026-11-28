@@ -308,7 +308,7 @@ components:
 
 ## Colors
 
-남색 종이에 분홍 행동색, 초록 진도색, 금색 보상색을 하나씩 더한 팔레트다. 다크 테마는 `prefers-color-scheme: dark`(사용자가 라이트를 고르지 않았을 때)와 `[data-theme="dark"]` 두 곳에 같은 값을 둔다.
+남색 종이에 분홍 행동색, 초록 진도색, 금색 보상색을 하나씩 더한 팔레트다. 다크 테마는 `prefers-color-scheme: dark`(사용자가 라이트를 고르지 않았을 때)와 `[data-theme="dark"]` 두 곳에 같은 값을 둔다. 다크 값은 화면(`@media screen`)에만 둔다. 인쇄는 테마와 상관없이 라이트 값이다(흰 종이에 밝은 글자가 찍히지 않게).
 
 ### Primary (행동)
 - **Quest Pink** (`accent`): 주 버튼 바탕, 오늘 칸 바탕, 사이드바의 오늘 Day 번호 바탕, 선택 영역(`::selection`), 입력 커서, 검색 결과 선택 막대, 검색어 밑줄.
@@ -582,6 +582,7 @@ components:
 | `--sidebar-w` | `280px` | 같음 | 사이드바, 서랍 폭 상한 |
 | `--content-max` | `1120px` | 같음 | 홈·월드 묶음 최대 폭, 푸터 안 내용 폭 |
 | `--lesson-max` | `720px` | 같음 | Day 글 열 최대 폭 |
+| `--measure` | `72ch` | 같음 | 부록 글 열 최대 폭(본문 글꼴 72자) |
 | `--aside-w` | `220px` | 같음 | 1280px 이상 오른쪽 열(퀘스트 로그, 부록 목차) |
 
 ### 브레이크포인트 (미디어 쿼리)
@@ -595,7 +596,7 @@ components:
 | `(pointer: coarse)` | 사이드바 행 최소 높이 44px |
 | `(hover: hover) and (pointer: fine)` | 툴팁(지도 폭 30rem 이상일 때), Tilt, Magnetic을 켠다 |
 | `(prefers-reduced-motion: reduce)` | 모션 끔(Components의 Motion 참고) |
-| `print` | 상단 바, 사이드바, 캐러셀 버튼, `dialog`, 읽기 위치 바, 그림의 단계 버튼·선택 묶음을 숨긴다 |
+| `print` | 상단 바, 사이드바, 푸터, 건너뛰기 링크, 저장 불가 알림, `dialog`, 토스트, 캐러셀 버튼, 읽기 위치 바, 퀘스트 로그(열·접힘 카드), 부록 목차 카드, 정답 게이트, 코드 복사 버튼, 모두 펼치기 버튼, Day 완료 카드, 이전·다음, 그림의 단계 버튼·선택 묶음·시점 버튼을 숨긴다. 정답과 증상 Accordion은 펼쳐 찍는다. 두 열 묶음은 한 칸이다. 색은 라이트 값이다. |
 
 ### 컨테이너 쿼리
 
@@ -898,7 +899,7 @@ components:
 
 - **한 번만:** Stagger, XP 채움, Path Drawing, 첫 말 점프, 축하 조각, 보상 Modal은 세션에서 처음 볼 때 한 번만 돈다(시안은 상태별 `sessionStorage` 키). 다시 열면 최종 상태로 보인다.
 - **움직이는 속성:** `transform`, `translate`, `opacity`, `box-shadow`(턱), `clip-path`(XP), `stroke-dashoffset`(경로), 색. 레이아웃 속성(폭·높이·위치)은 움직이지 않는다.
-- **동작 줄이기:** `(prefers-reduced-motion: reduce)`이면 모든 애니메이션과 전환을 사실상 0으로 만든다(`animation-duration: 0.01ms !important`, 반복 1회, `transition-delay: 0s !important`, `scroll-behavior: auto !important`). 주 버튼의 끌림과 hover 떠오름, 칸의 hover·연결 떠오름, Tilt를 없애고 축하 조각을 숨긴다. JS도 Stagger·XP 채움·Path Drawing·말 점프·축하·Tilt·Magnetic·Shake·화면 전환·그림 단계를 건너뛰고 서랍·검색·보상 Modal·용어 서랍은 바로 열고 닫는다. 정보와 기능은 하나도 빠지지 않는다(Shake 대신 이유 문장 강조와 알림은 그대로). 그림은 마지막 단계(최종 상태)로 보인다.
+- **동작 줄이기:** `(prefers-reduced-motion: reduce)`이면 모든 애니메이션과 전환을 사실상 0으로 만든다(`::backdrop` 포함, `animation-duration: 0.01ms !important`, 반복 1회, `transition-delay: 0s !important`, `scroll-behavior: auto !important`). 주 버튼의 끌림과 hover 떠오름, 칸의 hover·연결 떠오름, Tilt를 없애고 축하 조각을 숨긴다. JS도 Stagger·XP 채움·Path Drawing·말 점프·축하·Tilt·Magnetic·Shake·화면 전환·그림 단계를 건너뛰고 서랍·검색·보상 Modal·용어 서랍은 바로 열고 닫는다. 정보와 기능은 하나도 빠지지 않는다(Shake 대신 이유 문장 강조와 알림은 그대로). 그림은 마지막 단계(최종 상태)로 보인다.
 
 ### Accessibility
 - **포커스:** `:focus-visible`에만 `outline: 2px solid var(--color-focus)`, `outline-offset: 2px`. 메뉴 항목과 월드 캐러셀처럼 잘리는 곳은 `outline-offset: -2px`. 검색 입력은 입력 줄 밑 2px 선. 월드 카드는 안의 클릭 레이어가 포커스를 받으면 카드 전체에 링을 그린다(`:has(.card-hit:focus-visible)`).
@@ -1008,6 +1009,7 @@ components:
   --sidebar-w: 280px;
   --content-max: 1120px;
   --lesson-max: 720px;
+  --measure: 72ch;
   --aside-w: 220px;
 
   --dur-micro: 120ms;
@@ -1023,7 +1025,7 @@ components:
   --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-tooltip: 600;
 }
 
-@media (prefers-color-scheme: dark) {
+@media screen and (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
     --color-paper: #0D0F1F;
@@ -1059,38 +1061,40 @@ components:
     --color-danger: #F87171; --color-danger-ink: #0D0F1F; --color-danger-deep: #B91C1C;
   }
 }
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --color-paper: #0D0F1F;
-  --color-card: #151833;
-  --color-ink: #EEF2FF;
-  --color-ink-2: #A3A9C9;
-  --color-accent: #F472B6;
-  --color-accent-hover: #F9A8D4;
-  --color-accent-ink: #0D0F1F;
-  --color-accent-text: #F472B6;
-  --color-focus: #F472B6;
-  --color-progress: #4ADE80;
-  --color-progress-ink: #0D0F1F;
-  --color-track: #2A2F55;
-  --color-rule: #2A2F55;
-  --color-line: #5A62A0;
-  --color-scrim: rgb(5 6 15 / 0.62);
-  --shadow-lift: 0 4px 12px rgb(0 0 0 / 0.35);
-  --color-edge: #5A62A0;
-  --color-accent-deep: #BE185D;
-  --color-progress-deep: #15803D;
-  --color-cell: #2A2F55; --color-xp: #4ADE80;
-  --color-coin: #FBBF24;
-  --color-coin-deep: #FDE68A;
-  --color-coin-hi: #FFFBEB;
-  --color-star: #FBBF24;
-  --color-tip-bg: #2A2312; --color-tip-line: #F59E0B; --color-tip-ink: #FCD34D;
-  --color-warn-bg: #2D1618; --color-warn-line: #F87171; --color-warn-ink: #FCA5A5;
-  --color-info-bg: #14203D; --color-info-line: #60A5FA; --color-info-ink: #93C5FD;
-  --color-path-bg: #221A3D; --color-path-line: #A78BFA; --color-path-ink: #C4B5FD;
-  --color-success-bg: #0F2A2A; --color-success-line: #2DD4BF; --color-success-ink: #5EEAD4;
-  --color-answer-bg: #1E2240; --color-answer-line: #A3A9C9; --color-answer-ink: #E2E8F0;
-  --color-danger: #F87171; --color-danger-ink: #0D0F1F; --color-danger-deep: #B91C1C;
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --color-paper: #0D0F1F;
+    --color-card: #151833;
+    --color-ink: #EEF2FF;
+    --color-ink-2: #A3A9C9;
+    --color-accent: #F472B6;
+    --color-accent-hover: #F9A8D4;
+    --color-accent-ink: #0D0F1F;
+    --color-accent-text: #F472B6;
+    --color-focus: #F472B6;
+    --color-progress: #4ADE80;
+    --color-progress-ink: #0D0F1F;
+    --color-track: #2A2F55;
+    --color-rule: #2A2F55;
+    --color-line: #5A62A0;
+    --color-scrim: rgb(5 6 15 / 0.62);
+    --shadow-lift: 0 4px 12px rgb(0 0 0 / 0.35);
+    --color-edge: #5A62A0;
+    --color-accent-deep: #BE185D;
+    --color-progress-deep: #15803D;
+    --color-cell: #2A2F55; --color-xp: #4ADE80;
+    --color-coin: #FBBF24;
+    --color-coin-deep: #FDE68A;
+    --color-coin-hi: #FFFBEB;
+    --color-star: #FBBF24;
+    --color-tip-bg: #2A2312; --color-tip-line: #F59E0B; --color-tip-ink: #FCD34D;
+    --color-warn-bg: #2D1618; --color-warn-line: #F87171; --color-warn-ink: #FCA5A5;
+    --color-info-bg: #14203D; --color-info-line: #60A5FA; --color-info-ink: #93C5FD;
+    --color-path-bg: #221A3D; --color-path-line: #A78BFA; --color-path-ink: #C4B5FD;
+    --color-success-bg: #0F2A2A; --color-success-line: #2DD4BF; --color-success-ink: #5EEAD4;
+    --color-answer-bg: #1E2240; --color-answer-line: #A3A9C9; --color-answer-ink: #E2E8F0;
+    --color-danger: #F87171; --color-danger-ink: #0D0F1F; --color-danger-deep: #B91C1C;
+  }
 }
 ```

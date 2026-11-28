@@ -19,8 +19,8 @@ body {
 
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--text);
+  background: var(--color-paper);
+  color: var(--color-ink);
   font-family: var(--font-body);
   font-size: var(--text-body);
   line-height: 1.65;
@@ -46,7 +46,7 @@ body {
 }
 
 a {
-  color: var(--link);
+  color: var(--color-ink);
   text-underline-offset: 0.2em;
 }
 
@@ -65,16 +65,16 @@ code,
 kbd,
 pre,
 textarea {
-  font-family: var(--font-mono);
+  font-family: var(--font-code);
 }
 
 .muted {
-  color: var(--muted);
+  color: var(--color-ink-2);
 }
 
 .lead {
   font-size: 1.1rem;
-  color: var(--muted);
+  color: var(--color-ink-2);
 }
 
 .skip-link {
@@ -83,9 +83,9 @@ textarea {
   top: -64px;
   z-index: 200;
   padding: 10px 16px;
-  background: var(--accent);
-  color: var(--on-accent);
-  border-radius: var(--radius-sm);
+  background: var(--color-ink);
+  color: var(--color-card);
+  border-radius: var(--radius-btn);
   font-weight: 700;
 }
 .skip-link:focus {

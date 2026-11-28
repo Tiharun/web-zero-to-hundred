@@ -457,12 +457,11 @@ button.row {
   z-index: 130;
   width: min(440px, calc(100vw - 32px));
   padding: 14px 16px;
-  background: var(--warn-bg);
-  color: var(--text);
-  border: 1px solid var(--warn-line);
+  background: var(--color-warn-bg);
+  color: var(--color-ink);
+  border: 1px solid var(--color-warn-line);
   border-left-width: 6px;
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
+  border-radius: var(--radius-card);
   font-size: 0.95rem;
   line-height: 1.6;
 }
