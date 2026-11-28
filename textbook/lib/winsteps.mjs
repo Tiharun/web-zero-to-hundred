@@ -11,12 +11,13 @@ export const GUI_KEYWORDS = [
 
 const langOf = (token) => (token.lang ?? '').trim().split(/\s+/)[0].toLowerCase();
 const isCommand = (token) => token.type === 'code' && COMMAND_LANGS.includes(langOf(token));
-const isTextFence = (token) => token.type === 'code' && token.codeBlockStyle !== 'indented' && langOf(token) === 'text';
+const isTextFence = (token) => token.type === 'code' && langOf(token) === 'text';
 const foldPlus = (s) => s.replace(/\s*\+\s*/g, '+');
 const KEYS = GUI_KEYWORDS.map(foldPlus);
 const MENU_PATH = /→\s*\*\*[^*]+\*\*/;
 const hasKeyword = (text) => MENU_PATH.test(text) || KEYS.some((k) => foldPlus(text).includes(k));
 const newlines = (s) => s.split('\n').length - 1;
+const ownText = (item) => item.tokens.filter((t) => t.type === 'paragraph' || t.type === 'text').map((t) => t.text).join('\n');
 
 function nextBlock(tokens, i) {
   let j = i + 1;
@@ -34,13 +35,14 @@ export function extractWindowsSteps(markdown) {
     const token = list[i];
     const j = nextBlock(list, i);
     const para = list[j]?.type === 'paragraph' ? list[j] : null;
+    const step = list[j]?.type === 'list' ? ownText(list[j].items[0]) : null;
     const after = para ? list[nextBlock(list, j)] : null;
     return {
       kind: 'command',
       line,
       section,
       text: token.text,
-      expect: para ? para.text : null,
+      expect: para ? para.text : step || null,
       output: after && isTextFence(after) ? after.text : null,
     };
   };
@@ -63,7 +65,7 @@ export function extractWindowsSteps(markdown) {
           const at = token.raw.indexOf(item.raw, from);
           const itemLine = line + newlines(token.raw.slice(0, at));
           from = at + item.raw.length;
-          const own = item.tokens.filter((t) => t.type === 'paragraph' || t.type === 'text').map((t) => t.text).join('\n');
+          const own = ownText(item);
           if (hasKeyword(own)) steps.push({ kind: 'gui', line: itemLine, section, text: own, expect: null, output: null });
           walk(item.tokens, itemLine, true);
         }

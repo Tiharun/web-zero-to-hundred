@@ -78,6 +78,13 @@ test('matches PowerShell fence aliases case-insensitively', () => {
   assert.deepEqual(COMMAND_LANGS, ['powershell', 'pwsh', 'ps1', 'ps']);
 });
 
+test('command followed by the next numbered step takes that step as its expectation', () => {
+  const md = `1. 터미널을 열어요.\n\n${F}powershell\ngit config --global core.editor "code --wait"\n${F}\n\n3. 아무것도 나오지 않으면 성공이에요.\n4. 다음으로 가요.\n`;
+  const [cmd] = ofKind(extractWindowsSteps(md), 'command');
+  assert.equal(cmd.expect, '아무것도 나오지 않으면 성공이에요.');
+  assert.equal(cmd.output, null);
+});
+
 test('command at end of file or before another block has no expectation', () => {
   const atEnd = extractWindowsSteps(`문장\n\n${F}powershell\ngit status\n${F}`);
   const beforeBlock = extractWindowsSteps(`${F}powershell\ngit log\n${F}\n\n${F}text\ncommit 1\n${F}\n`);
