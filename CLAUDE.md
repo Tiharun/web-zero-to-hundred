@@ -92,6 +92,7 @@ node design-system/web-zero-to-hundred/prototype/build-home.mjs
 | brief | `design-system/web-zero-to-hundred/pages/home.md` | 홈 화면 brief: 섹션, 우선순위, 상태, 지키는 선 |
 | 콘텐츠 규칙 | `docs/CONTENT-GUIDE.md` | Day 본문·용어·문제 해결 작성 규칙과 리뷰 체크리스트 |
 | 외부 사실 | `docs/research/external-facts.md` | 버전·설치 명령·URL과 출처. 이런 값은 여기서만 인용한다 |
+| 라이선스 | `THIRD-PARTY-NOTICES.md` | 제3자 글꼴·라이브러리의 라이선스와 넣는 방식 |
 | 기본 작업 규칙 | `docs/basic-work-rules.md` | 작업 순서(시작·조사·구현·실행·보고)마다 지킬 규칙. 시간 낭비 없이 실행하는 기준(4절) |
 | 테스트 오프로드 | `docs/cloud-offload.md` | 테스트를 로컬·클라우드 어디서 돌릴지 판정, 보내기·회수 절차. 이 프로젝트 적용은 아래 규칙 10 |
 | 진행 기록 | `docs/checkpoint/workspace/` | 진행 기록(`progress.md`), 판정(`rulings.md`), Task별 지시문·보고서 |

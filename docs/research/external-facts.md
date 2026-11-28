@@ -493,6 +493,19 @@
 | 번들 크기(교재에서 쓰는 클래스만) | minify 539,877바이트, gzip 135,454바이트(esbuild 0.28.2) | `[측정]` 이 PC 임시 폴더 |
 | 헤드리스 Chromium WebGL | SwiftShader 자동 대체는 없어지는 중이고 `--enable-unsafe-swiftshader`로 켠다. 믿을 수 있는 내용(테스트)에만 쓴다 | `[문서]` https://chromium.googlesource.com/chromium/src/+/da170c2267b2201954efe1c8fa5d2d89ab09f7bf/docs/gpu/swiftshader.md, https://groups.google.com/a/chromium.org/g/blink-dev/c/yhFguWS_3pM |
 
+### 14.3 제3자 라이선스 (확인일 2026-11-28)
+
+`THIRD-PARTY-NOTICES.md`가 이 표의 값을 쓴다.
+
+| 항목 | 값 | 근거 |
+|---|---|---|
+| Wanted Sans Variable | `Version 1.003`, OFL 1.1, 저작권 "The Wanted Sans Project Authors", 예약 글꼴 이름 없음 | `[측정]` fontTools name 표 nameID 5, `textbook/fonts/OFL-WantedSans.txt` 첫 줄 |
+| Galmuri11 | `Version 2.404`, OFL 1.1, 저작권 Lee Minseo(2019–2025), 예약 글꼴 이름 없음 | `[측정]` 같은 방법, `textbook/fonts/OFL-Galmuri.txt` |
+| D2Coding | `Version 1.4.0`, OFL 1.1, 저작권 NAVER Corporation(2015), 예약 글꼴 이름 "D2Coding"·"D2Coding-Bold" | `[측정]` 같은 방법, `textbook/fonts/OFL-D2Coding.txt` 1~5행 |
+| OFL과 서브셋·예약 이름 | 글꼴 데이터를 바꾼 재빌드(서브셋 포함)는 수정본이다. 예약 글꼴 이름이 있으면 수정본은 그 이름을 쓸 수 없다(별도 허락이 없으면). 1.1에서는 저작권 줄 뒤에 밝힌 이름만 예약된다. 교재는 서브셋의 name 표를 `WZH …`로 바꾼다(`textbook/lib/subset_fonts.py`) | `[문서]` https://openfontlicense.org/webfonts-and-reserved-font-names/, https://openfontlicense.org/ofl-reserved-font-names/, https://openfontlicense.org/ofl-faq/ |
+| npm 개발 의존성 | esbuild 0.28.2 MIT, marked 18.1.2 MIT, highlight.js 11.12.0 BSD-3-Clause, pixelmatch 8.0.0 ISC, pngjs 7.0.0 MIT, three 0.187.0 MIT(저작권 "three.js authors") | `[측정]` `textbook/node_modules/<이름>/package.json`의 `version`·`license`, `node_modules/three/LICENSE` |
+| 전역·Python 도구 | Playwright 1.63.0 Apache-2.0, fontTools 4.66.1 MIT, Brotli 1.2.1 MIT | `[측정]` 전역 `playwright/package.json`, Python `importlib.metadata` |
+
 ---
 
 ## 부록 A. 미확인 항목과 대안 요약
