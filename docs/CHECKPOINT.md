@@ -227,6 +227,10 @@ CREATE DATABASE image_donation_test OWNER wzh;
 - 테스트가 DB를 찾는 위치
   - P3 DB 테스트: 환경 변수 `TEST_DATABASE_URL`이 없으면 건너뜁니다. 예: `postgres://wzh:wzh@127.0.0.1:5432/viewer_arena_test`
   - SP: `ApiFactory.cs`의 기본값을 씁니다.
+  - SP는 같은 변수 이름을 `Host=…;Username=…;` 형식으로 읽습니다. 그래서 `TEST_DATABASE_URL`을 전역(사용자 환경 변수)으로 두지 말고 P3 명령에만 넣습니다.
+
+### 5.7 클라우드 세션
+- 클라우드 세션은 SessionStart 훅(`scripts/cloud-setup.sh`)이 위 도구를 자동으로 준비합니다. 자세한 것은 `docs/cloud-setup.md`.
 
 ### 5.5 Docker (선택)
 - 클라우드에서는 Docker Hub 익명 pull 제한 때문에 미러를 썼습니다. 컨테이너 빌드 때 프록시 인증서 문제도 있었습니다.

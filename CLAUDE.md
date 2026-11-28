@@ -95,6 +95,7 @@ node design-system/web-zero-to-hundred/prototype/build-home.mjs
 | 라이선스 | `THIRD-PARTY-NOTICES.md` | 제3자 글꼴·라이브러리의 라이선스와 넣는 방식 |
 | 기본 작업 규칙 | `docs/basic-work-rules.md` | 작업 순서(시작·조사·구현·실행·보고)마다 지킬 규칙. 시간 낭비 없이 실행하는 기준(4절) |
 | 로컬 대기 | `docs/local-queue.md` | 클라우드 세션이 넘긴 로컬 전용 일(L1~L5)의 대기·완료 표. 로컬 세션이 시작할 때 읽는다(규칙 12) |
+| 클라우드 환경 | `docs/cloud-setup.md` | 클라우드 세션 도구 준비(`scripts/cloud-setup.sh`, SessionStart 훅), 환경 설정, 실패할 때 할 일 |
 | 테스트 오프로드 | `docs/cloud-offload.md` | 테스트를 로컬·클라우드 어디서 돌릴지 판정, 보내기·회수 절차. 이 프로젝트 적용은 아래 규칙 10. 로컬 세션이 무거운 테스트를 보낼 때 쓴다 |
 | 진행 기록 | `docs/checkpoint/workspace/` | 진행 기록(`progress.md`), 판정(`rulings.md`), Task별 지시문·보고서 |
 | 검증 기록 | `docs/verification/` | Day 묶음마다 직접 따라 해 본 결과 |
@@ -248,6 +249,7 @@ git diff --cached -U0 | grep -nE '(AKIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{36}|gi
 사용자는 클라우드 세션에서 마일스톤을 진행한다(사용자, 2026-11-29). 사용자가 잊고 있어도 세션이 먼저 "로컬에서 해야 한다"고 말해야 한다. 자세한 기준은 통합 로드맵 10.1절이다.
 
 - 세션을 시작하면 지금 위치부터 확인한다. 환경 변수 `CLAUDE_CODE_REMOTE`가 `true`면 클라우드 세션이고, 없고 운영체제가 Windows면 로컬 세션이다.
+- 클라우드 세션은 SessionStart 훅의 `[클라우드 준비]` 요약(성공·실패 수)을 첫 응답에서 한 줄로 알리고, 실패가 있으면 `docs/cloud-setup.md` 4절대로 처리한다.
 - 로컬 전용 일(클라우드에서 하지 않는다):
   - **L1** 시각 테스트 비교와 기준 이미지 갱신(`test:visual`, `test:visual:update`)
   - **L2** Windows 실기 확인: 교재가 안내하는 Windows 11 화면·메뉴 문구, PowerShell 5.1 출력, 설치 프로그램, SmartScreen·UAC, Edge·VS Code 화면, Windows 경로·레지스트리를 다루는 코드

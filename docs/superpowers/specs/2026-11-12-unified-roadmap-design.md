@@ -267,8 +267,9 @@ M14 다음 마일스톤부터는 **혼합 방식**이다. 마일스톤은 사용
 
 #### 클라우드 환경 준비
 
-- 클라우드 세션의 설치 명령은 8.2절 1번 목록(fontTools·brotli, `npm ci`, 전역 Playwright 1.63.0과 Chromium)과 같다. 환경의 Setup script에 넣으면 세션마다 다시 설치하지 않는다(결과가 캐시된다[출처: [클라우드 환경](https://code.claude.com/docs/en/cloud-environments)]).
-- 완성본 테스트에 필요한 Rust·PostgreSQL 16은 기본 이미지에 들어 있고, PostgreSQL은 꺼진 상태라 `service postgresql start`로 켠다. .NET 10과 wasm-bindgen 0.2.130은 Setup script로 설치한다[출처: 같은 문서]. 버전은 `docs/CHECKPOINT.md` 5.1 표와 주 버전이 같아야 한다.
+- 준비는 `scripts/cloud-setup.sh` 하나가 한다. `.claude/settings.json`의 SessionStart 훅이 클라우드 세션마다 자동으로 실행한다(로컬에서는 바로 끝난다). 설치 항목, 환경 설정(선택 Setup script 한 줄, 허용 도메인), 실패할 때 할 일, 검증 기록은 `docs/cloud-setup.md`에 있다.
+- 설치 항목은 8.2절 1번 목록(fontTools·brotli, `npm ci`, 전역 Playwright 1.63.0과 Chromium)과 완성본 도구(.NET 10, Rust + wasm32, wasm-bindgen 0.2.130, PostgreSQL 16 켜기와 테스트 계정)다. 버전은 `docs/CHECKPOINT.md` 5.1 표와 주 버전이 같아야 한다.
+- 클라우드 세션은 첫 응답에서 훅 요약(`[클라우드 준비] … 성공 n개, 실패 n개`)을 사용자에게 한 줄로 알리고, 실패가 있으면 `docs/cloud-setup.md` 4절대로 처리한다.
 - 클라우드 세션은 사용자의 요금제 한도를 함께 쓴다[출처: [Claude Code in the cloud](https://code.claude.com/docs/en/claude-code-on-the-web)]. 테스트 반복은 필요한 만큼만 한다.
 
 ## 11. 마일스톤 (56개)

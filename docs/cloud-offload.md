@@ -265,6 +265,7 @@ gh repo view "$(gh api user -q .login)/claude-test-sandbox" --json visibility -q
 - 테스트에 필요한 비밀값이 클라우드에 없으면, 그 테스트는 로컬 전용으로 분류한다.
 - Claude GitHub 앱은 `claude-test-sandbox`만 허용한다(2절). 원본 저장소가 앱에 다시 허용되어 있으면 사용자에게 알린다.
 - 클라우드 세션의 GitHub API 요청은 그 세션에 연결된 저장소(샌드박스)에만 닿는다. GraphQL이 막혀 있어 `gh pr`, `gh issue`는 실패하고 `gh api` REST만 된다. 출처: [공식 문서](https://code.claude.com/docs/en/cloud-environments.md)
+- 이 저장소의 클라우드 세션은 SessionStart 훅이 도구를 자동으로 준비한다(`docs/cloud-setup.md`). 아래는 일반 설명이다.
 - 선택 사항: 환경의 Setup script에 자주 쓰는 시스템 도구 설치를 넣으면 속도가 빨라진다. 이 스크립트는 root로 실행되고, 결과는 약 7일 동안 캐시된다. 5분이 넘으면 캐시되지 않는다. 설정 화면은 claude.ai/code의 환경 편집이다. 프로젝트마다 다른 의존성(`npm ci`, Playwright 브라우저)은 지시문에 둔다.
 - 실측값(2026-11-25, Hoshiames e2e 테스트 1,005건)
   - 걸린 시간: 워커 2개로 21.9분. 요청부터 결과 브랜치가 생기기까지 약 33분.
