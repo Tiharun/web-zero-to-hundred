@@ -17,6 +17,7 @@ const KEYS = GUI_KEYWORDS.map(foldPlus);
 const MENU_PATH = /→\s*\*\*[^*]+\*\*/;
 const hasKeyword = (text) => MENU_PATH.test(text) || KEYS.some((k) => foldPlus(text).includes(k));
 const newlines = (s) => s.split('\n').length - 1;
+const RESULT_HINT = /성공|해결|나오면|나와요|보이면|보여요|생겨요/;
 const ownText = (item) => item.tokens.filter((t) => t.type === 'paragraph' || t.type === 'text').map((t) => t.text).join('\n');
 
 function nextBlock(tokens, i) {
@@ -35,7 +36,8 @@ export function extractWindowsSteps(markdown) {
     const token = list[i];
     const j = nextBlock(list, i);
     const para = list[j]?.type === 'paragraph' ? list[j] : null;
-    const step = list[j]?.type === 'list' ? ownText(list[j].items[0]) : null;
+    const items = list[j]?.type === 'list' ? list[j].items.map(ownText) : [];
+    const step = items.find((t) => RESULT_HINT.test(t)) ?? items[0] ?? null;
     const after = para ? list[nextBlock(list, j)] : null;
     return {
       kind: 'command',

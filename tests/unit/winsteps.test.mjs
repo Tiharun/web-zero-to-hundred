@@ -85,6 +85,12 @@ test('command followed by the next numbered step takes that step as its expectat
   assert.equal(cmd.output, null);
 });
 
+test('a follow-up action step is skipped for the step that states the result', () => {
+  const md = `1. 아래 두 줄을 입력해요.\n\n${F}powershell\ngit config --global user.name "달빛곰"\n${F}\n\n2. 다시 \`git commit\`을 입력해요.\n3. \`[main (root-commit) …]\` 줄이 나오면 해결된 거예요.\n`;
+  const [cmd] = ofKind(extractWindowsSteps(md), 'command');
+  assert.equal(cmd.expect, '`[main (root-commit) …]` 줄이 나오면 해결된 거예요.');
+});
+
 test('command at end of file or before another block has no expectation', () => {
   const atEnd = extractWindowsSteps(`문장\n\n${F}powershell\ngit status\n${F}`);
   const beforeBlock = extractWindowsSteps(`${F}powershell\ngit log\n${F}\n\n${F}text\ncommit 1\n${F}\n`);
