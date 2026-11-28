@@ -136,6 +136,14 @@ curl -fsSL https://raw.githubusercontent.com/tiharun/web-zero-to-hundred/refs/he
 
 ### 5.2 확인하지 못한 것
 
-- 실제 클라우드 세션에서의 실행(허용 목록, 미리 설치된 이미지와의 차이, Setup script 캐시). 시뮬레이션은 네트워크를 막지 않았다. 첫 클라우드 세션의 요약으로 확인하고 이 절에 결과를 적는다.
+- Setup script 캐시가 실제로 재사용되는지(첫 세션의 훅이 8초였으므로 도구는 이미 있었다. 캐시 덕인지 이미지 덕인지는 가리지 못했다).
 - `--env-setup`이 약 5분 제한 안에 끝나는지. 시뮬레이션은 291초였다. 실제 이미지는 Rust·브라우저가 이미 있어 더 짧을 것으로 추측한다. 넘으면 캐시되지 않을 뿐 훅이 같은 설치를 한다.
 - 환경 설정 화면의 실제 메뉴 이름(사용자 확인 필요).
+
+### 5.3 실제 클라우드 세션 (2026-11-28, E1)
+
+- 첫 훅 요약: `[클라우드 준비] 8초, 성공 9개, 실패 0개`. 그런데 Chromium 줄은 `158.0.8127.36 (이미지에 있던 브라우저 …)`였다. 로그에 `cdn.playwright.dev` 내려받기가 프록시 403으로 5번 막힌 기록이 있었다.
+- 원인: 환경의 허용 도메인에 `cdn.playwrigh.dev`(오타)가 들어 있었다. 사용자 승인 창(`update_environment`)으로 `cdn.playwright.dev`로 바로잡았다.
+- 바로잡은 뒤 `bash scripts/cloud-setup.sh`: 20초, 성공 9개, `Chromium 153.0.8010.12 (Playwright 1.63.0 기대 버전)`.
+- 세션 중에 스크립트를 직접 실행하면 `CLAUDE_ENV_FILE`이 없어 환경 변수가 이후 명령에 들어가지 않는다. 그 세션에서는 브라우저 명령 앞에 `PLAYWRIGHT_BROWSERS_PATH=/opt/wzh-playwright`를 붙인다. 다음 세션은 시작 훅이 넣는다.
+- 도구 버전 실측 표: `docs/verification/e1-environment.md` 1장.
