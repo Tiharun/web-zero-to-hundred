@@ -21,9 +21,9 @@
 |---|---|---|---|---|---|---|
 | 1 | E1 ③ | L2 | P1 Day 1~30이 안내하는 Windows 화면·명령을 실제 Windows 11에서 확인한다. `docs/CHECKPOINT.md` 10장의 미확인 항목(한국어 Windows 메뉴 문구, VS Code, Edge 개발자 도구의 Lighthouse·Network request blocking, SmartScreen·UAC, 설치 프로그램, PowerShell 5.1 출력과 오류 문구)이 대상이다 | 클라우드 세션은 리눅스이고 학습자는 Windows 11에서 따라 한다 | ① P1 Day 본문에서 Windows 고유 단계(명령, 메뉴 경로, 기대 화면)를 목록으로 뽑는다 ② 명령은 PowerShell로 실행해 출력·오류 문구를 본문과 대조한다 ③ GUI 단계는 사용자에게 단계별 절차를 주고 보이는 문구를 받아 대조한다 ④ 결과를 `docs/verification/`에 기록하고, 본문과 다르면 수정 목록을 만든다 | 1c6e7a2 |
 | 2 | M14 | L4 | Edge에서 Day 1 인쇄 미리보기(Ctrl+P)를 열어 셸이 빠지고 정답·증상이 펼쳐지는지, 다크 테마에서도 라이트 색인지 본다. 가능하면 실제 프린터로 한 장 찍는다 | M14는 헤드리스 Chromium의 `page.pdf()`로만 확인했다. 실제 브라우저 인쇄 창과 프린터는 이 PC에만 있다 | ① 로컬에서 루트 `index.html`을 연다(배포 뒤에는 공개 주소) ② 설정에서 테마를 다크로 바꾸고 `#/day/p1-d01`로 간다 ③ Ctrl+P → 미리보기에 상단 바·사이드바·퀘스트 로그가 없고, 정답 3개·증상 6개가 펼쳐져 있고, 바탕이 흰색인지 사용자가 확인한다 | 1c6e7a2 |
-| 3 | M14 | L5 | 배포 뒤 공개 주소 전 페이지 점검: `npm run check:site -- https://tiharun.github.io/web-zero-to-hundred/` 5폭 각 "문제 0개" | 클라우드 네트워크에서 공개 주소를 열 수 있는지 확인되지 않았다 | `textbook/`에서 `NODE_PATH`를 맞추고 위 명령을 실행한다. 배포가 끝난 뒤에 한다 | 1c6e7a2 |
 
 ## 완료
 
 | # | 마일스톤 | 종류 | 무엇을 | 결과 | 날짜 |
 |---|---|---|---|---|---|
+| 3 | M14 | L5 | 배포 뒤 공개 주소 전 페이지 점검 | 배포 568c36c(Actions build·deploy 성공) 뒤 `npm run check:site -- https://tiharun.github.io/web-zero-to-hundred/` → 320·375·768·1280·1920px 각 "방문 168개, 문제 0개", 합계 840개 문제 0개, 30초 | 2026-11-29 |
