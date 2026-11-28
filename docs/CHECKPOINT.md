@@ -1,7 +1,7 @@
 # 체크포인트 — 로컬 세션에서 여기서부터 이어서 하세요
 
-- 작성일: 2026-11-28 (E1 클라우드 부분 완료 시점. 이전 판은 2026-11-29 M14 완료 시점)
-- 상태: **E1 클라우드 부분 완료(로컬 대기 #1·#4), 다음은 C1**. 클라우드 도구 버전 표·교재와 완성본 4개의 클라우드 기준선은 `docs/verification/e1-environment.md`, P1 Windows 실기 점검표는 `docs/verification/p1-windows-checklist.md`(로컬 세션이 채운다). E1부터는 **혼합 방식**이다: 사용자가 만든 클라우드 세션이 마일스톤을 하고, Windows가 있어야 하는 일(L1~L5)은 `docs/local-queue.md`에 모아 로컬 세션이 한다(통합 로드맵 10.1절, `CLAUDE.md` 규칙 12·13). 화면 조작에 Computer Use를 쓰지 않는다. 마일스톤 목록과 순서는 `docs/superpowers/specs/2026-11-12-unified-roadmap-design.md` 11장입니다.
+- 작성일: 2026-11-28 (C1 클라우드 부분 완료 시점. 이전 판은 E1 클라우드 부분 완료 시점)
+- 상태: **C1 클라우드 부분 완료(로컬 대기 #5·#6), 다음은 C2**. C1은 P2 Day 11~20을 리뷰·수정하고 배포 범위를 `p2: [1, 20]`으로 넓혔다(처리표 `docs/checkpoint/workspace/c1-review.md`, 재검증 `docs/verification/p2-days-11-20.md` "C1 리뷰 재검증"). 기계 규칙 점검 도구 `npm run lint:days`(`textbook/lib/daylint.mjs`)가 생겼다. E1은 클라우드 부분 완료(로컬 대기 #1·#4). 클라우드 도구 버전 표·교재와 완성본 4개의 클라우드 기준선은 `docs/verification/e1-environment.md`, P1 Windows 실기 점검표는 `docs/verification/p1-windows-checklist.md`(로컬 세션이 채운다). E1부터는 **혼합 방식**이다: 사용자가 만든 클라우드 세션이 마일스톤을 하고, Windows가 있어야 하는 일(L1~L5)은 `docs/local-queue.md`에 모아 로컬 세션이 한다(통합 로드맵 10.1절, `CLAUDE.md` 규칙 12·13). 화면 조작에 Computer Use를 쓰지 않는다. 마일스톤 목록과 순서는 `docs/superpowers/specs/2026-11-12-unified-roadmap-design.md` 11장입니다.
 - 공개 주소: https://tiharun.github.io/web-zero-to-hundred/ (push하면 GitHub Actions가 테스트 → 빌드 → Pages 배포. 공개 범위는 `textbook/content/published.json`)
 - 저장소: `tiharun/web-zero-to-hundred` / 브랜치 **`claude/gifted-goldberg-u1f9c6`**. 이 브랜치가 GitHub 기본 브랜치이자 배포 브랜치입니다(`main` 없음). 클라우드 세션은 자기 작업 브랜치에서 커밋하고, 마일스톤을 마치면 사용자 확인을 받아 이 브랜치에 병합·push합니다. PR은 사용자가 요청할 때만 만듭니다.
 - 기준선(M14 완료 시점에 직접 실행한 결과, `textbook/`에서. 시간과 메모리 최대 증가량은 로드맵 8.2절 방법으로 잰 이 PC 값)
@@ -9,6 +9,7 @@
   - `npm run check -- --allow-missing`: "검사 통과: Day 155개, 페이지 4개"(5초, +0.48 GB)
   - `npm run test:e2e`: 277/277 통과(152초, 메모리 최대 +6.12 GB. M14에서 `tests/e2e/days.test.mjs` 쓴 Day 50개 × 1280 다크·375 라이트(동작 줄이기) 전수 조작, `print.test.mjs` 인쇄 5개, `reduced.test.mjs` 동작 줄이기 전수 4개 추가. M13에서 `tests/e2e/figures3d.test.mjs` 3D 그림 15개 추가. 3D는 헤드리스 Chromium의 `--enable-unsafe-swiftshader`로 그린다. M12에서 `tests/e2e/wide.test.mjs` 넓은 화면 정렬, `tests/e2e/figures.test.mjs` 그림 11개 추가)(이 PC 약 2분. 보상·용어 서랍·화면 전환은 `tests/e2e/reward.test.mjs`가 픽스처 복사본 두 벌(분을 바꿔 레벨업·월드 클리어가 나게)로 본다. 느린 첫 검색 Skeleton은 `String.prototype.normalize`를 느리게 바꿔 결정적으로 잰다. 테스트 정적 서버는 브라우저가 막는 포트(Fetch bad port, 예: 4045)를 건너뛴다)
   - `npm run test:visual`: 228/228 통과(217초, +1.95 GB. 기준 이미지 224장 + 비교 함수 2 + 장면 목록 검사 2(기준 폴더 = 장면 목록, README 표 = 장면 목록). M14에서 인쇄 장면 `print-day` 375·1280 × 2테마 4장 추가(사용자 승인, 장면 옵션 `media`), legacy.css 제거 뒤 다른 기준 이미지는 그대로. M13에서 3D 그림 4장면 16장 추가(사용자 승인, 장면 옵션 `ready`·`webgl: false`). M12에서 넓은 화면 5장면 × 1440·1920 × 2테마 20장, 그림 5장면 28장(경로 Day 4는 375·1280) 추가, 가운데 정렬과 Day 1·4 그림 삽입으로 바뀐 72장 갱신(모두 사용자 승인). M11까지 156장: M11에서 레벨업 Modal·용어 서랍 × 3폭 × 2테마, 월드 클리어 Modal·업적 토스트 375·1280 × 2테마 20장 추가(사용자 승인). M10에서 정답·증상·완료 카드·퀘스트 로그(375·768)·체크리스트·완료 조건 장면 추가와 퀘스트 로그 열·게임 틀에 따른 갱신(사용자 승인). 스크롤한 장면은 scroll 이벤트를 직접 한 번 보내 퀘스트 로그를 다시 재고 찍는다. M9에서 Day 머리·본문·코드 블록·표 장면 추가와 인라인 코드 공통 규칙에 따른 갱신(사용자 승인). M8에서 토스트 375·1280 × 2테마 4장 추가. M7에서 월드·시작하기·용어 사전·문제 해결(증상 하나 연 상태) × 3폭 × 2테마 24장 추가. 4장면 × 3폭 × 2테마 + 확인 Modal × 3폭 × 2테마 + 잠금 화면 375·1280 × 2테마 + 서랍 375·768 × 2테마 + 홈 처음·월드 클리어·모두 완료 375·1280 × 2테마 + 검색 Modal·검색 페이지 × 3폭 × 2테마, 비교 함수 2개. 홈 장면은 전체 페이지로 찍는다)
+  - **클라우드 기준선(C1, 2026-11-28)**: `npm test` 392/392(C1에서 `lintDay` 단위 22 + CLI 빌드 1 추가, 12초), `check -- --allow-missing` Day 155·페이지 4, e2e 277/277(137초), `check:site` 로컬 `_site` 5폭 각 168/0(19초), 시각 테스트는 로컬 전용(L1)
   - **클라우드 기준선(E1, 2026-11-28, 4코어·Chromium 153.0.8010.12)**: `npm test` 369/369(E1에서 추출기 16개 추가. 시간은 잰 시점 365개 47초), `check` Day 155·페이지 4(7초), e2e 277/277(142초), `check:site` 로컬 `_site` 5폭 각 168/0(17초), 시각 테스트는 로컬 전용(L1). 완성본: P1 흐름 20, P2 `dotnet test` 23 + 흐름 6, P3 `cargo test` 50 + 흐름 4 + clippy·fmt 경고 0, SP `dotnet test` 54 + Vitest 8 + 흐름 1, 모두 통과·건너뜀 0(합계 약 4분). 자세한 것은 `docs/verification/e1-environment.md` 2·3장
   - `npm run check:site -- <주소>`: 320·375·768·1280·1920px 각각 "방문 168개, 문제 0개"(M14: 28초, +0.49 GB. M12에서 1920 추가. M5~M12는 `npm run build:site`로 만든 `_site`를 로컬 정적 서버로 띄워 확인, 이 PC 약 20초. 서버를 같은 Node 프로세스에서 띄울 때 `spawnSync`로 점검을 부르면 서버가 멈춰 끝나지 않으므로 비동기로 부른다)
 - 이 문서는 새 세션이 **다른 파일보다 먼저** 읽는 문서입니다. 이전 판은 `docs/checkpoint/CHECKPOINT-2026-11-06.md`(Subagent 방식 시절 재개 절차 포함)와 `CHECKPOINT-2026-11-05.md`에 보관했습니다. 내용이 다르면 이 문서가 우선합니다.
@@ -44,8 +45,9 @@
    - **M13 3D 그림**: three 0.187.0을 따로 묶어 `<script type="text/plain" id="three-src">`로 넣고(MIT LICENSE 전문은 블록 앞 주석), 그림이 화면 근처에 오면 실행한다(`src/app/three.js`). 층 그림 틀 `views/figure3d.js`(끌기·시점 버튼·Skeleton·WebGL 2 없거나 컨텍스트를 잃으면 정적 SVG와 대체 설명, 인쇄도 정적), 순수 계산 `view3d.js`. 그림: Day 10 `box-model-3d`, Day 6 `dom-tree-site`, Day 20 `dom-tree-cards`. 한 문서에 3D 그림은 하나(빌드 테스트). `index.html` 증가 578,419B(한도 700,000B). 인쇄에서 셸을 한 칸으로 바꿔 넓은 종이에서 본문이 사이드바 칸에 갇히던 문제도 고쳤다.
    - **M12 그림 틀과 넓은 화면**: 넓은 화면 가운데 정렬(`.main > *`에 `max-width: var(--content-max)`·`margin-inline: auto`, 두 열 묶음 상한, 푸터 안쪽 맞춤, DESIGN.md Layout "화면 묶음"), `:::figure <id>` 문법(`캡션:`·`대체 설명:` 두 줄, 빌드가 `src/figures/index.js` 등록표로 id 검사, `lib/figures.mjs`), `views/figure.js`(`mountFigures` 실패 시 대체 설명, 단계 그림 `stepFigure`, 값 고르기 `choiceGroup`, 화살표 `arrow`), `styles/figures.css`, 모션 `rise`·`strokeIn`, P1 그림 5개: Day 1 요청·응답(4단계), Day 4·5 상대 경로(폴더 트리·경로 계산), Day 7 Git 흐름(4단계), Day 11 Flexbox(실제 flex 부모, 값 3묶음). 동작 줄이기면 단계 그림은 마지막 단계에서 시작한다. CONTENT-GUIDE 1.7 그림 절
    - **M11 보상과 연결**: `reward.js`(완료 전후 진도로 레벨업·월드 클리어·새로 열림 사건을 계산), `views/rewardmodal.js`(보상 Modal 하나에 레벨업·월드 클리어 두 종류, 같이 나면 월드 클리어 하나에 "LV n 달성", 세션에 한 번 `onceInSession`, 닫힌 뒤 업적 토스트), 업적 토스트(트로피 도트, 완료 알림 겸함), `views/termdrawer.js`(본문 용어 링크 → 오른쪽 용어 서랍, 서랍 안 용어 링크는 내용만 바꿈, 용어 사전 페이지·수정 키 클릭은 그대로 이동), 화면 전환(`motion.js sharedTransition`: 퀘스트 카드 번호 ↔ Day 머리, 월드 카드 엠블럼 ↔ 월드 머리. `:root { view-transition-name: none }`으로 나머지는 바로 바뀌고 전환 중 클릭이 문서로 감, 새 화면에 짝이 없으면 `skipTransition`). 인쇄에서 모든 `<dialog>` 숨김
+   - **C1 P2 Day 11~20 리뷰(R)**: `npm run lint:days`(기계 규칙 14개: 시간 합·단계 번호·`:::success`·과제·정답·🧯 3~6개·"아래 🧯" 참조·모음 제목·체크리스트·다음 Day 예고·시작 상태 링크, `error`만 종료 코드 1), 끝 상태 코드 10 Day 독립 실행, 단계마다 인지적 워크스루. 지적 12건(Important 6·Minor 6) 모두 고침, 공개 범위 `p2: [1, 20]`
    - **M14 기능 마감**: `styles/legacy.css`를 지우고 옛 별칭을 DESIGN.md 토큰으로 바꿨다(`--measure` 토큰 추가). 인쇄: 다크 토큰을 `@media screen` 안에만 두어 테마와 상관없이 라이트 색, 셸·조작 부품 숨김, 두 열 묶음은 한 칸, 닫힌 정답·증상은 `::details-content { content-visibility: visible }`로 펼쳐 찍음(열린 상태·정답 게이트는 그대로). 동작 줄이기 규칙에 `*::backdrop` 추가(Modal·서랍 배경 페이드가 남던 빈틈). 동작 줄이기 전수 감사(단위: `.animate(`·smooth 스크롤·`startViewTransition` 호출 위치, e2e: 실제 조작 중 기록). 쓴 Day 50개 전수 e2e. `THIRD-PARTY-NOTICES.md`(글꼴 3종 OFL·three.js MIT·빌드 도구). 시각 README 장면 표와 기준 폴더 정합 검사
-4. **남은 것**: 통합 로드맵 11장 E1부터(콘텐츠 E1·C1–C35, 품질 Q1–Q5). 사용자 결정 대기: 교재 자체의 라이선스, M15부터 e2e 실행 위치(M14 실측 +6.12 GB).
+4. **남은 것**: 통합 로드맵 11장 C2부터(콘텐츠 C2–C35, 품질 Q1–Q5. E1·C1은 클라우드 부분 완료, 로컬 대기는 `docs/local-queue.md`). 사용자 결정 대기: 교재 자체의 라이선스, M15부터 e2e 실행 위치(M14 실측 +6.12 GB).
 5. **처음 할 일**: 1장 → 5장(환경) → 7장(재개 절차) 순서로 하면 됩니다.
 
 ---
@@ -147,7 +149,7 @@
 | T15 | P2 Day 1–10 | ✅ | `3173b9a..b0e31da` (workspace/progress.md 336행) |
 | M0 | 통합 로드맵 골격 | ✅ | `f898950..105a0c9` (보안·검색 수정 포함) |
 | M1 | 모션(`motion.js`)·토스트 틀, M0 보류 정리, 반응형 규칙 | ✅ | `c377eb3..` (이 문서를 고친 커밋까지) |
-| **T16** | P2 Day 11–20 | 🟡 `day-11~20.md`는 있음(WIP). 문제 해결 모음·검증 기록·보고서 없음 | |
+| T16 | P2 Day 11–20 | ✅ C1(R 세션)에서 리뷰·수정·공개. 처리표 `docs/checkpoint/workspace/c1-review.md` | `b55f141..`(C1) |
 | **T17** | P2 Day 21–30 | ⬜ 저장소에 파일 없음. 처음부터 | |
 | **T18** | P2 Day 31–40 | ⬜ 저장소에 파일 없음. 처음부터 | |
 | T19 | P2 통합 | ⬜ | |
@@ -296,7 +298,7 @@ WS=.superpowers/sdd/2026-11-01-web-zero-to-hundred; { head -4 docs/checkpoint/wo
 
 통합 로드맵 설계서 `docs/superpowers/specs/2026-11-12-unified-roadmap-design.md` **10장(작업 방식)과 11장(마일스톤)**을 따릅니다.
 
-1. `CLAUDE.md` → 이 문서 → `docs/local-queue.md` → 설계서 11장에서 다음 마일스톤(지금은 **E1**)을 고릅니다. 클라우드 세션인지 로컬 세션인지 먼저 확인하고(`CLAUDE.md` 규칙 12), 로컬 세션이면 로컬 대기 항목부터 처리합니다. 행 끝의 `(Mn에서 넘김: …)`도 그 마일스톤의 범위입니다.
+1. `CLAUDE.md` → 이 문서 → `docs/local-queue.md` → 설계서 11장에서 다음 마일스톤(지금은 **C2**)을 고릅니다. 클라우드 세션인지 로컬 세션인지 먼저 확인하고(`CLAUDE.md` 규칙 12), 로컬 세션이면 로컬 대기 항목부터 처리합니다. 행 끝의 `(Mn에서 넘김: …)`도 그 마일스톤의 범위입니다.
 2. `writing-plans`로 그 마일스톤의 계획서를 `docs/superpowers/plans/`에 쓰고 사용자 승인을 받습니다.
 3. `executing-plans`로 같은 세션이 실행합니다. 마일스톤 끝에 완료 기준을 증거(테스트 출력, 스크린샷, 공개 주소)와 함께 보고합니다.
 4. `docs/checkpoint/workspace/progress.md`에 `Mn: complete` 줄을 남기고 이 문서 맨 위 상태를 고칩니다.
