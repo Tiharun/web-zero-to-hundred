@@ -2,22 +2,21 @@
 // 실제 교재(textbook/content)를 빌드해 로컬 서버(127.0.0.1)로 연다. 실행: cd textbook && npm run test:e2e
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { build } from '../../textbook/build.mjs';
+import { loadCurriculum } from '../../textbook/lib/curriculum.mjs';
 import { STORAGE_KEY } from '../../textbook/src/app/progress.js';
 import { collectConsoleErrors, launch } from '../helpers/browser.mjs';
 import { startStaticServer } from '../helpers/static-server.mjs';
 
 const ROOT = fileURLToPath(new URL('../..', import.meta.url));
 const TIMEOUT = { timeout: 120_000 };
-const CUR = JSON.parse(readFileSync(path.join(ROOT, 'textbook', 'content', 'curriculum.json'), 'utf8'));
-const ALL_DONE = Object.fromEntries(CUR.projects.flatMap((p) => p.days.map((d) => [d.id, '2026-01-01T00:00:00.000Z'])));
-const progress = (theme) => ({ version: 1, completed: ALL_DONE, checks: {}, lastDay: null, theme });
+let allDone;
+const progress = (theme) => ({ version: 1, completed: allDone, checks: {}, lastDay: null, theme });
 
 const HIDDEN = [
   '.topbar', '#sidebar', '.site-footer', '.skip-link', '.read-bar', '.quest-log', '.quest-mini',
@@ -30,6 +29,8 @@ let browser;
 
 before(async () => {
   tmp = await mkdtemp(path.join(tmpdir(), 'wzh-print-'));
+  const { curriculum } = await loadCurriculum(path.join(ROOT, 'textbook', 'content'));
+  allDone = Object.fromEntries(curriculum.projects.flatMap((p) => p.days.map((d) => [d.id, '2026-01-01T00:00:00.000Z'])));
   const r = await build({ contentDir: path.join(ROOT, 'textbook', 'content'), allowMissing: true });
   assert.equal(r.ok, true, JSON.stringify(r.errors?.slice(0, 3)));
   await writeFile(path.join(tmp, 'index.html'), r.html);
