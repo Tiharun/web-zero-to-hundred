@@ -1,9 +1,9 @@
 # 체크포인트 — 로컬 세션에서 여기서부터 이어서 하세요
 
 - 작성일: 2026-11-29 (M14 완료 시점)
-- 상태: **M14 완료, 다음은 E1**. 마일스톤 목록과 순서는 `docs/superpowers/specs/2026-11-12-unified-roadmap-design.md` 11장입니다.
+- 상태: **M14 완료, 다음은 E1**. E1부터는 **혼합 방식**이다: 사용자가 만든 클라우드 세션이 마일스톤을 하고, Windows가 있어야 하는 일(L1~L5)은 `docs/local-queue.md`에 모아 로컬 세션이 한다(통합 로드맵 10.1절, `CLAUDE.md` 규칙 12·13). 화면 조작에 Computer Use를 쓰지 않는다. 마일스톤 목록과 순서는 `docs/superpowers/specs/2026-11-12-unified-roadmap-design.md` 11장입니다.
 - 공개 주소: https://tiharun.github.io/web-zero-to-hundred/ (push하면 GitHub Actions가 테스트 → 빌드 → Pages 배포. 공개 범위는 `textbook/content/published.json`)
-- 저장소: `tiharun/web-zero-to-hundred` / 브랜치 **`claude/gifted-goldberg-u1f9c6`**. 이 브랜치에서만 작업하고 push합니다. PR은 아직 만들지 않았고, 사용자가 요청할 때만 만듭니다.
+- 저장소: `tiharun/web-zero-to-hundred` / 브랜치 **`claude/gifted-goldberg-u1f9c6`**. 이 브랜치가 GitHub 기본 브랜치이자 배포 브랜치입니다(`main` 없음). 클라우드 세션은 자기 작업 브랜치에서 커밋하고, 마일스톤을 마치면 사용자 확인을 받아 이 브랜치에 병합·push합니다. PR은 사용자가 요청할 때만 만듭니다.
 - 기준선(M14 완료 시점에 직접 실행한 결과, `textbook/`에서. 시간과 메모리 최대 증가량은 로드맵 8.2절 방법으로 잰 이 PC 값)
   - `npm test`: 353/353 통과(30초, +0.00 GB)
   - `npm run check -- --allow-missing`: "검사 통과: Day 155개, 페이지 4개"(5초, +0.48 GB)
@@ -290,7 +290,7 @@ WS=.superpowers/sdd/2026-11-01-web-zero-to-hundred; { head -4 docs/checkpoint/wo
 
 통합 로드맵 설계서 `docs/superpowers/specs/2026-11-12-unified-roadmap-design.md` **10장(작업 방식)과 11장(마일스톤)**을 따릅니다.
 
-1. `CLAUDE.md` → 이 문서 → 설계서 11장에서 다음 마일스톤(지금은 **E1**)을 고릅니다. 행 끝의 `(Mn에서 넘김: …)`도 그 마일스톤의 범위입니다.
+1. `CLAUDE.md` → 이 문서 → `docs/local-queue.md` → 설계서 11장에서 다음 마일스톤(지금은 **E1**)을 고릅니다. 클라우드 세션인지 로컬 세션인지 먼저 확인하고(`CLAUDE.md` 규칙 12), 로컬 세션이면 로컬 대기 항목부터 처리합니다. 행 끝의 `(Mn에서 넘김: …)`도 그 마일스톤의 범위입니다.
 2. `writing-plans`로 그 마일스톤의 계획서를 `docs/superpowers/plans/`에 쓰고 사용자 승인을 받습니다.
 3. `executing-plans`로 같은 세션이 실행합니다. 마일스톤 끝에 완료 기준을 증거(테스트 출력, 스크린샷, 공개 주소)와 함께 보고합니다.
 4. `docs/checkpoint/workspace/progress.md`에 `Mn: complete` 줄을 남기고 이 문서 맨 위 상태를 고칩니다.
