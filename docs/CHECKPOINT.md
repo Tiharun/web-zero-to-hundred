@@ -1,7 +1,7 @@
 # 체크포인트 — 로컬 세션에서 여기서부터 이어서 하세요
 
-- 작성일: 2026-11-29 (M14 완료 시점)
-- 상태: **M14 완료, 다음은 E1**. E1부터는 **혼합 방식**이다: 사용자가 만든 클라우드 세션이 마일스톤을 하고, Windows가 있어야 하는 일(L1~L5)은 `docs/local-queue.md`에 모아 로컬 세션이 한다(통합 로드맵 10.1절, `CLAUDE.md` 규칙 12·13). 화면 조작에 Computer Use를 쓰지 않는다. 마일스톤 목록과 순서는 `docs/superpowers/specs/2026-11-12-unified-roadmap-design.md` 11장입니다.
+- 작성일: 2026-11-28 (E1 클라우드 부분 완료 시점. 이전 판은 2026-11-29 M14 완료 시점)
+- 상태: **E1 클라우드 부분 완료(로컬 대기 #1·#4), 다음은 C1**. 클라우드 도구 버전 표·교재와 완성본 4개의 클라우드 기준선은 `docs/verification/e1-environment.md`, P1 Windows 실기 점검표는 `docs/verification/p1-windows-checklist.md`(로컬 세션이 채운다). E1부터는 **혼합 방식**이다: 사용자가 만든 클라우드 세션이 마일스톤을 하고, Windows가 있어야 하는 일(L1~L5)은 `docs/local-queue.md`에 모아 로컬 세션이 한다(통합 로드맵 10.1절, `CLAUDE.md` 규칙 12·13). 화면 조작에 Computer Use를 쓰지 않는다. 마일스톤 목록과 순서는 `docs/superpowers/specs/2026-11-12-unified-roadmap-design.md` 11장입니다.
 - 공개 주소: https://tiharun.github.io/web-zero-to-hundred/ (push하면 GitHub Actions가 테스트 → 빌드 → Pages 배포. 공개 범위는 `textbook/content/published.json`)
 - 저장소: `tiharun/web-zero-to-hundred` / 브랜치 **`claude/gifted-goldberg-u1f9c6`**. 이 브랜치가 GitHub 기본 브랜치이자 배포 브랜치입니다(`main` 없음). 클라우드 세션은 자기 작업 브랜치에서 커밋하고, 마일스톤을 마치면 사용자 확인을 받아 이 브랜치에 병합·push합니다. PR은 사용자가 요청할 때만 만듭니다.
 - 기준선(M14 완료 시점에 직접 실행한 결과, `textbook/`에서. 시간과 메모리 최대 증가량은 로드맵 8.2절 방법으로 잰 이 PC 값)
@@ -9,6 +9,7 @@
   - `npm run check -- --allow-missing`: "검사 통과: Day 155개, 페이지 4개"(5초, +0.48 GB)
   - `npm run test:e2e`: 277/277 통과(152초, 메모리 최대 +6.12 GB. M14에서 `tests/e2e/days.test.mjs` 쓴 Day 50개 × 1280 다크·375 라이트(동작 줄이기) 전수 조작, `print.test.mjs` 인쇄 5개, `reduced.test.mjs` 동작 줄이기 전수 4개 추가. M13에서 `tests/e2e/figures3d.test.mjs` 3D 그림 15개 추가. 3D는 헤드리스 Chromium의 `--enable-unsafe-swiftshader`로 그린다. M12에서 `tests/e2e/wide.test.mjs` 넓은 화면 정렬, `tests/e2e/figures.test.mjs` 그림 11개 추가)(이 PC 약 2분. 보상·용어 서랍·화면 전환은 `tests/e2e/reward.test.mjs`가 픽스처 복사본 두 벌(분을 바꿔 레벨업·월드 클리어가 나게)로 본다. 느린 첫 검색 Skeleton은 `String.prototype.normalize`를 느리게 바꿔 결정적으로 잰다. 테스트 정적 서버는 브라우저가 막는 포트(Fetch bad port, 예: 4045)를 건너뛴다)
   - `npm run test:visual`: 228/228 통과(217초, +1.95 GB. 기준 이미지 224장 + 비교 함수 2 + 장면 목록 검사 2(기준 폴더 = 장면 목록, README 표 = 장면 목록). M14에서 인쇄 장면 `print-day` 375·1280 × 2테마 4장 추가(사용자 승인, 장면 옵션 `media`), legacy.css 제거 뒤 다른 기준 이미지는 그대로. M13에서 3D 그림 4장면 16장 추가(사용자 승인, 장면 옵션 `ready`·`webgl: false`). M12에서 넓은 화면 5장면 × 1440·1920 × 2테마 20장, 그림 5장면 28장(경로 Day 4는 375·1280) 추가, 가운데 정렬과 Day 1·4 그림 삽입으로 바뀐 72장 갱신(모두 사용자 승인). M11까지 156장: M11에서 레벨업 Modal·용어 서랍 × 3폭 × 2테마, 월드 클리어 Modal·업적 토스트 375·1280 × 2테마 20장 추가(사용자 승인). M10에서 정답·증상·완료 카드·퀘스트 로그(375·768)·체크리스트·완료 조건 장면 추가와 퀘스트 로그 열·게임 틀에 따른 갱신(사용자 승인). 스크롤한 장면은 scroll 이벤트를 직접 한 번 보내 퀘스트 로그를 다시 재고 찍는다. M9에서 Day 머리·본문·코드 블록·표 장면 추가와 인라인 코드 공통 규칙에 따른 갱신(사용자 승인). M8에서 토스트 375·1280 × 2테마 4장 추가. M7에서 월드·시작하기·용어 사전·문제 해결(증상 하나 연 상태) × 3폭 × 2테마 24장 추가. 4장면 × 3폭 × 2테마 + 확인 Modal × 3폭 × 2테마 + 잠금 화면 375·1280 × 2테마 + 서랍 375·768 × 2테마 + 홈 처음·월드 클리어·모두 완료 375·1280 × 2테마 + 검색 Modal·검색 페이지 × 3폭 × 2테마, 비교 함수 2개. 홈 장면은 전체 페이지로 찍는다)
+  - **클라우드 기준선(E1, 2026-11-28, 4코어·Chromium 153.0.8010.12)**: `npm test` 369/369(E1에서 추출기 16개 추가. 시간은 잰 시점 365개 47초), `check` Day 155·페이지 4(7초), e2e 277/277(142초), `check:site` 로컬 `_site` 5폭 각 168/0(17초), 시각 테스트는 로컬 전용(L1). 완성본: P1 흐름 20, P2 `dotnet test` 23 + 흐름 6, P3 `cargo test` 50 + 흐름 4 + clippy·fmt 경고 0, SP `dotnet test` 54 + Vitest 8 + 흐름 1, 모두 통과·건너뜀 0(합계 약 4분). 자세한 것은 `docs/verification/e1-environment.md` 2·3장
   - `npm run check:site -- <주소>`: 320·375·768·1280·1920px 각각 "방문 168개, 문제 0개"(M14: 28초, +0.49 GB. M12에서 1920 추가. M5~M12는 `npm run build:site`로 만든 `_site`를 로컬 정적 서버로 띄워 확인, 이 PC 약 20초. 서버를 같은 Node 프로세스에서 띄울 때 `spawnSync`로 점검을 부르면 서버가 멈춰 끝나지 않으므로 비동기로 부른다)
 - 이 문서는 새 세션이 **다른 파일보다 먼저** 읽는 문서입니다. 이전 판은 `docs/checkpoint/CHECKPOINT-2026-11-06.md`(Subagent 방식 시절 재개 절차 포함)와 `CHECKPOINT-2026-11-05.md`에 보관했습니다. 내용이 다르면 이 문서가 우선합니다.
 
@@ -177,6 +178,7 @@
 | Docker | 29.x (선택) | P3·SP Docker 스모크 | `docker info` |
 | Git | 2.4x 이상 | 전부 | `git --version` |
 
+- 클라우드 실측: `docs/verification/e1-environment.md` 1장(판정 규칙: 정확히 / 같은 주 버전 / 이상).
 - 설치 방법은 운영체제마다 다릅니다. 각 도구의 공식 설치 프로그램이나 패키지 관리자를 쓰세요(Windows는 winget, macOS는 Homebrew, Linux는 apt 등).
 - 버전은 위 표와 **주 버전이 같으면** 됩니다. 단, Playwright 1.63.0과 wasm-bindgen 0.2.130은 정확히 맞춥니다.
 
@@ -327,10 +329,10 @@ WS=.superpowers/sdd/2026-11-01-web-zero-to-hundred; { head -4 docs/checkpoint/wo
 
 ## 10. 검증하지 못한 것 (정직하게 기록)
 
-- Windows 11 실제 화면과 메뉴 문구(한국어 Windows, VS Code, Edge DevTools의 Lighthouse·Network request blocking, SmartScreen·UAC, 설치 프로그램).
+- Windows 11 실제 화면과 메뉴 문구(P1 분은 로컬 대기 #1의 점검표로 확인한다. 한국어 Windows, VS Code, Edge DevTools의 Lighthouse·Network request blocking, SmartScreen·UAC, 설치 프로그램).
 - PowerShell 5.1의 실제 오류 문구와 출력(이 환경에는 PowerShell이 없었습니다).
 - 치지직 실서버 연동 전체(OAuth, 세션, 후원 이벤트, 채팅)와 앱 심사·약관·할당량. 로컬 에뮬레이터로만 검증했습니다.
-- Windows 11 Home의 Docker Desktop 지원 여부(공식 요구사항 목록에 Home이 없습니다).
+- Windows 11 Home의 Docker Desktop 지원 여부(공식 요구사항 목록에 Home이 없습니다). 이 PC의 에디션 확인은 로컬 대기 #4.
 - SkiaSharp을 Windows에서 실제로 실행하는 것.
 - OBS 33.0.1 설치 화면, GitHub 웹 화면(저장소 이름 바꾸기 등).
 - 무료 배포 호스팅 정책(작성 시점의 조사 결과만 있음).
