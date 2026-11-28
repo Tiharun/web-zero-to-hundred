@@ -24,7 +24,7 @@
 | Git | 2.4x 이상 | 2.43.0 | 이상 | 같음 | `git --version` |
 | Docker | 선택(`CHECKPOINT.md` 5.1) | CLI는 있으나 데몬 없음(`/var/run/docker.sock` 없음) | 기록만 | 데몬 없음, 스모크 미실행 | `docker info --format '{{.ServerVersion}}'` |
 
-11행 중 판정 대상 10행: 같음 10, 다름 0(Chromium은 허용 목록 수정 뒤 같음). Docker는 기록만.
+11행 중 판정 대상 9행(기준값인 기대 Chromium, 기록만 하는 Docker 제외): 같음 9, 다름 0(Chromium은 허용 목록 수정 뒤 같음).
 
 ### 1.1 Chromium을 맞춘 과정
 
@@ -46,7 +46,7 @@
 | `npm run check:site -- http://127.0.0.1:8123/`(로컬 `_site`, `python3 -m http.server`) | 5폭 각 168/0, 28초 | 320·375·768·1280·1920 각 "방문 168개, 문제 0개", 합계 840개 문제 0개 | 17초 | 153.0.8010.12 |
 | `npm run test:visual` | 228/228, 217초 | 하지 않음(로컬 전용 L1. 화면이 바뀌지 않아 이번 마일스톤은 로컬 대기도 만들지 않음) | — | — |
 
-- 그 뒤 추출기에 재현 테스트 2개를 더했다(Task 4에서 찾은 키워드 결함). 단위 총수는 367이다. 추출기는 빌드·앱이 import하지 않으므로(grep) 그 파일만 다시 돌렸다: `node --test tests/unit/winsteps.test.mjs` 14/14.
+- 그 뒤 추출기에 재현 테스트 3개를 더했다(Task 4에서 찾은 키워드 결함 2개, 최종 검토에서 찾은 "명령 다음 번호 단계를 결과로 못 읽음" 1개). 단위 총수는 368이고, 마감 때 `npm test`를 한 번 더 돌려 확인했다(6장).
 - 바이트 불변: 루트 `index.html` sha256 `940c734a…faedac`가 점검 전후 같다. `git status --short`에 빌드 결과가 없다(`_site/`는 git 제외).
 - 예상과 실제: e2e는 3~5분을 예상했고 2분 22초였다(단위 테스트가 이 PC보다 1.6배 느려 늦을 것으로 봤으나 e2e는 오히려 빨랐다. 브라우저 일이 많은 묶음은 CPU 4코어가 충분했다고 본다[추측]). `check:site`는 1분 예상, 17초.
 
@@ -59,7 +59,7 @@
 | P1 | 흐름 | `node --test tests/reference/p1.test.mjs` | 20/20 | 20/20, 건너뜀 0 | 24.5초 |
 | P2 | 자체 | `reference/p2-streamer-hub/server`에서 `dotnet test` | Failed 0 | `Passed!  - Failed: 0, Passed: 23, Skipped: 0, Total: 23` | 42.4초(NuGet 복원 포함) |
 | P2 | 흐름 | `node --test tests/reference/p2.e2e.test.mjs`(안에서 `npm run build`·`dotnet publish`) | 6/6 | 6/6, 건너뜀 0 | 12.5초 |
-| P3 | 자체 | `reference/p3-viewer-arena`에서 `TEST_DATABASE_URL=… cargo test --workspace` | `ok`만, `leaderboard_db` 2개 실행 | `test result: ok` 10줄, 합계 50 passed(11+2+24+4+9, 테스트 없는 대상 4개), ignored 0, `leaderboard_db` 2개 통과 | 39.3초 |
+| P3 | 자체 | `reference/p3-viewer-arena`에서 `TEST_DATABASE_URL=… cargo test --workspace` | `ok`만, `leaderboard_db` 2개 실행 | `test result: ok` 9줄, 합계 50 passed(11+2+24+4+9, 테스트 없는 대상 4개), ignored 0, `leaderboard_db` 2개 통과 | 39.3초 |
 | P3 | 빌드 | `cargo build -p server --release` → `client`에서 `npm ci`·`npm run wasm`·`npm run build`(`tsc && vite build`) | 성공 | 모두 종료 코드 0(패키지 20개, wasm `release` 빌드, 18 modules) | 56.7초 + 0.9초 + 8.3초 + 0.4초 |
 | P3 | 흐름 | `node --test tests/reference/p3.e2e.test.mjs` | 4/4 | 4/4, 건너뜀 0 | 5.3초 |
 | P3 | 정적 검사 | `cargo fmt --all --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo clippy -p game-core -p game-wasm --target wasm32-unknown-unknown -- -D warnings` | 경고 0 | 셋 다 종료 코드 0, 경고 0 | 0초 + 26초 + 9초 |
@@ -93,3 +93,8 @@
 - Docker 스모크(P3·SP `docker compose`). 이 클라우드에는 Docker 데몬이 없다.
 - P3 `cargo` 빌드 시간은 `target/` 캐시가 이미 있었는지 확인하지 않고 쟀다(`cargo test` 39초, release 57초). 빈 캐시에서의 시간은 모른다.
 - SP `npm run lint`는 돌리지 않았다(3장: 잠금 파일이 oxlint 1.90.0을 고정, README 기록 인용).
+
+## 6. 마감 실행
+
+- 최종 검토에서 추출기 결함 하나를 찾았다: 명령 블록 바로 다음이 번호 목록의 다음 단계("3. 아무것도 나오지 않고 … 성공이에요")이면 그 문장을 결과로 읽지 못해 P1 점검표 W-C13·14·16의 "본문이 말하는 결과"가 비어 있었다. 재현 테스트(`command followed by the next numbered step takes that step as its expectation`)가 실패하는 것을 본 뒤 고쳤고, 점검표 1장만 다시 만들었다(2~5장은 그대로, 3장은 새 초안과 같음을 확인).
+- `npm test`: 368/368 통과, 10초. 첫 실행(365개, 47초)보다 빠른 것은 첫 실행이 글꼴 서브셋 캐시(`textbook/.cache/fonts/`)를 만들었기 때문으로 본다[추측: 캐시 생성 시각을 확인하지 않음]. 다음 클라우드 세션의 예상 시간은 첫 실행 47초, 그 뒤 10초로 잡는다.

@@ -126,7 +126,7 @@ Skeleton 자리표시는 3D 그림 준비와 검색 첫 계산에만 쓴다(개�
 | 페이지 동작 | Playwright e2e | 7장 표 전체, Drawer·Modal·Dropdown·Accordion 키보드와 포커스 복귀, Day 완료 흐름, 백업 왕복, 검색, 콘솔 오류 0, 360px 가로 스크롤 0, 전 Day 스모크, 전 페이지 점검 4폭(320·375·768·1280) |
 | 시각 품질 | Playwright 스크린샷 + `pixelmatch` | 375·768·1280 × 라이트·다크 |
 | 콘텐츠 | 실행 검증 | Day 본문의 코드를 실제로 실행하고 `docs/verification/`에 기록 |
-| 완성본 | `tests/reference/` | 완성본 4개(E1에서 이 PC 기준선을 만든다) |
+| 완성본 | `tests/reference/` | 완성본 4개(E1에서 클라우드 기준선을 만들었다: `docs/verification/e1-environment.md` 3장. 10.1절에 따라 이 PC 기준선은 만들지 않는다) |
 
 시각 품질 절차:
 1. 새 화면이나 바뀐 화면은 3폭 × 2테마로 찍어 승인 시안·`DESIGN.md`와 눈으로 대조하고 사용자에게 보여 준다.
